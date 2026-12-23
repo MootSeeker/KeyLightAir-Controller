@@ -1,0 +1,34 @@
+# Sensitive evidence: firmware dumps, network captures, credentials, serial numbers
+Docs/reverse-engineering/private/*
+!Docs/reverse-engineering/private/README.md
+*.pcap
+*.pcapng
+.env
+.env.*
+
+# Claude Code: per-user settings
+.claude/settings.local.json
+
+# KiCad local settings, caches, backups
+*.kicad_prl
+*-bak
+*-backups/
+_autosave-*
+*.lck
+fp-info-cache
+.history/
+
+# Generated output
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor and OS
+.vscode/
+Vault/.obsidian/
+.DS_Store
+Thumbs.db

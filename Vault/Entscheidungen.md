@@ -1,0 +1,13 @@
+# Entscheidungen (Decision Log)
+
+Überholte Einträge werden markiert, nicht gelöscht.
+
+| Datum | Entscheidung | Begründung |
+| --- | --- | --- |
+| 2026-12-23 | Struktur und Arbeitsweise nach dem Vorbild von BekantX (Vault, Skills, unabhängige Reviewer, Hooks) | Dort bewährt |
+| 2026-12-23 | **Nur selbst geschriebene Skills**, durch Hooks erzwungen (am selben Tag erweitert, siehe unten) | Vorgabe des Nutzers: Skills im Umlauf installieren Malware |
+| 2026-12-23 | Jede Aussage zur Lampe trägt eine Belegstufe | Beim Reverse Engineering sind Vermutung und Messwert sonst nicht mehr unterscheidbar |
+| 2026-12-23 | Schaltplan, Layout und Firmware erst nach Messung und Architektur-Entscheid | Falsche Annahmen zu Strom oder Polung zerstören Platine oder Lampe |
+| 2026-12-23 | **Skills von Anthropic sind ebenfalls erlaubt**, feste Liste in `guard-skill.mjs`; alle anderen bleiben gesperrt | Entscheid des Nutzers: der Hersteller gilt als vertrauenswürdig, das Risiko liegt bei Dritten |
+
+Zurück: [[00 Index]]
