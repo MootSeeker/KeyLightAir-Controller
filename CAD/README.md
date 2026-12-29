@@ -1,6 +1,6 @@
 # Console for the lamp foot
 
-Housing for the Pico W panel (`tools/pico-panel/`). It stands on the foot of the unmodified lamp; a slot, open to the back, takes the pole, so the finished console slides on from the front. **Designed, not printed yet.**
+Housing for the Pico W panel (`tools/pico-panel/`). It stands on the foot of the unmodified lamp; a slot, open to the back, takes the pole, so the finished console slides on from the front. **Case and bottom plate printed, caps and display retainer not yet; the fit is not confirmed.**
 
 The master is the parametric Fusion design "DeskLamp Schaltpult" in the Fusion project "DeskLamp". All sizes are user parameters (Modify > Change Parameters).
 
@@ -14,7 +14,7 @@ The master is the parametric Fusion design "DeskLamp Schaltpult" in the Fusion p
 - `src/console_fusion.py` builds the whole design from scratch in a new Fusion document
 - `src/console_check.py` lists bodies, collisions and loose sketches, and tries six parameter changes
 - `src/console_export.py` writes `export/` (path at the top of the file)
-- `src/two_colour.py` joins case and lettering to `export/gehaeuse-mit-schrift.3mf`, caps and symbols to `export/tasten-mit-symbol.3mf` (after the export; numpy)
+- `src/two_colour.py` joins case and lettering to `export/gehaeuse-mit-schrift.3mf`, caps and symbols to `export/tasten-mit-symbol.3mf`, and puts caps and display retainer on one plate, `export/kleinteile.3mf` (after the export; numpy)
 - `export/` each printed part, the lettering and the symbols as STL and STEP, plus `schaltpult.step` with everything including the electronics
 - `src/console_dump.py` (in Fusion) writes the geometry to `build/cad.json`; then `python CAD/src/guide.py` (numpy, matplotlib; helper `src/drawing.py`) draws the guide. Run both again after a change of the design or the stripboard
 

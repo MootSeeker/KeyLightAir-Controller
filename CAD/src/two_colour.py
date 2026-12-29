@@ -1,6 +1,7 @@
 """Join the printed parts with their second colour: one object with two parts each, lying ready on the bed.
 
 export/gehaeuse-mit-schrift.3mf (top face down) and export/tasten-mit-symbol.3mf (both caps, symbol up).
+export/kleinteile.3mf is one plate with everything except case and bottom plate: both caps and the display retainer.
 
     python CAD/src/two_colour.py        after console_export.py
 Give the second part of each object the second filament in the slicer. Checks the meshes before writing.
@@ -59,13 +60,23 @@ def place(body, inlay, face_down):
     return body, inlay
 
 
+def lay_flat(pts, tri):
+    """A part of one colour, turned like the caps and put on the bed at the origin."""
+    _, ny, nz = top_normal(pts, tri)
+    pts = pts @ np.array([[1, 0, 0], [0, nz, -ny], [0, ny, nz]]).T
+    pts = pts - pts.min(axis=0)
+    assert is_closed(tri), "mesh is open"
+    return pts, tri
+
+
 def write(file, objects):
-    """objects: (name, body, inlay name, inlay, x, y on the bed)"""
+    """objects: (name, body, inlay name, inlay, x, y on the bed); inlay None for one colour"""
     out = ['<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="de" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">\n<resources>\n'
            '<basematerials id="100"><base name="Grundfarbe" displaycolor="#808080FF"/><base name="Zweite Farbe" displaycolor="#FFFFFFFF"/></basematerials>\n']
     items, num = [], 0
     for name, body, inlay_name, inlay, x, y in objects:
-        for k, (part, (p, t)) in enumerate(((name, body), (inlay_name, inlay))):
+        parts = [(name, body)] + ([(inlay_name, inlay)] if inlay else [])
+        for k, (part, (p, t)) in enumerate(parts):
             num += 1
             out.append('<object id="%d" name="%s" type="model" pid="100" pindex="%d"><mesh><vertices>' % (num, part, k))
             out += ['<vertex x="%.4f" y="%.4f" z="%.4f"/>' % tuple(q) for q in p]
@@ -73,8 +84,9 @@ def write(file, objects):
             out += ['<triangle v1="%d" v2="%d" v3="%d"/>' % tuple(q) for q in t]
             out.append("</triangles></mesh></object>\n")
             print(file, part, len(t), "triangles, z %.2f to %.2f" % (p[:, 2].min(), p[:, 2].max()))
-        num += 1
-        out.append('<object id="%d" name="%s" type="model"><components><component objectid="%d"/><component objectid="%d"/></components></object>\n' % (num, name, num - 2, num - 1))
+        if inlay:
+            num += 1
+            out.append('<object id="%d" name="%s" type="model"><components><component objectid="%d"/><component objectid="%d"/></components></object>\n' % (num, name, num - 2, num - 1))
         items.append('<item objectid="%d" transform="1 0 0 0 1 0 0 0 1 %g %g 0"/>' % (num, x, y))
     out.append("</resources>\n<build>%s</build>\n</model>\n" % "".join(items))
     files = {
@@ -97,6 +109,8 @@ def main():
         cap, inlay = place(load(EXPORT / file), side(*signs, sign), False)
         caps.append((name, cap, name + " Symbol", inlay, 117.5 + 17.5 * sign, 117.5))
     write("tasten-mit-symbol.3mf", caps)
+    holder = lay_flat(*load(EXPORT / "displayhalter.stl"))
+    write("kleinteile.3mf", caps + [("Displayhalter", holder, None, None, 104.5, 95)])
 
 
 if __name__ == "__main__":
