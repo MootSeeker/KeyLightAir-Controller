@@ -10,5 +10,6 @@
 | 2026-12-23 | Schaltplan, Layout und Firmware erst nach Messung und Architektur-Entscheid | Falsche Annahmen zu Strom oder Polung zerstören Platine oder Lampe |
 | 2026-12-23 | **Skills von Anthropic sind ebenfalls erlaubt**, feste Liste in `guard-skill.mjs`; alle anderen bleiben gesperrt | Entscheid des Nutzers: der Hersteller gilt als vertrauenswürdig, das Risiko liegt bei Dritten |
 | 2026-12-29 | **Bedienpult mit Pico W** steuert die unveränderte Lampe über deren eigenes WLAN (`tools/pico-panel/`), vor Phase 4 | Wunsch des Nutzers; ohne Eingriff in die Lampe, daher kein Risiko durch fehlende Messwerte. Der Controller der eigenen Elektronik ist damit nicht entschieden |
+| 2026-12-29 | **Gehäuse des Bedienpults steht auf dem Lampenfuss** (200 × 200 mm, Schlitz nach hinten für die Stange, Oberseite geneigt 32 auf 55 mm); Display und Taster im Deckel, Platine am Boden (`CAD/`) | Vorgabe des Nutzers |
 
 Zurück: [[00 Index]]

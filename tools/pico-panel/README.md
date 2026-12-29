@@ -40,10 +40,13 @@ Pin 33 between the wipers is AGND: a wiper there can short the supply. Never use
 
 ## Stripboard
 
-`stripboard/stripboard.py` holds the layout for the 32 × 42 hole board (printed strips 3–34, columns 1–42), checks it against the circuit above and draws `copper-cuts.png` and `parts.png`. Planned and checked by script, not built yet. The 19-strip board is too small: the Pico needs 20 strips.
+`stripboard/stripboard.py` holds the layout for the 32 × 42 hole board (printed strips 3–34, columns 1–42), checks it against the circuit above and draws `copper-cuts.png`, `parts.png` and `button-board.png`. Planned and checked by script, not built yet. The housing is in `CAD/`.
 
 - 26 cuts: column 22 on strips 15–34, column 17 on strips 20, 27, 29, 30, column 27 on strips 33, 34
 - 5 links: D1 (30,28)–(11,28), D2 (11,15)–(29,15), D3 (32,16)–(30,16), D4 (29,18)–(27,16), D5 (20,16)–(16,16)
+- For the housing: saw off strips 3–7 and everything left of column 11, drill four 2.9 mm holes at (33,12), (33,41), (9,12), (9,41)
+- Display, buttons and pots sit in the lid and are connected with wires. The wire points of T1, T2, R2 and P1 moved for this, the cuts did not.
+- Button board: 7 strips × 27 holes from the 19-strip board, 8 cuts, three 2.9 mm holes
 - Put the Pico on two 20-pin female headers: it stays removable and the USB plug clears the board edge.
 
 ## Limits

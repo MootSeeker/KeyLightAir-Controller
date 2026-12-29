@@ -16,6 +16,7 @@
 - [x] O-17 HTTP-Schnittstelle lesend geprüft (2026-12-29): antwortet über das eigene WLAN der Lampe, Firmware 1.0.3 (F-040 bis F-044)
 - [x] O-18 Helligkeit über die Schnittstelle setzen (2026-12-29): 10 bis 100 % funktioniert (F-045); damit lassen sich beim Messen feste Werte einstellen
 - [x] O-19 Farbtemperatur sowie Ein/Aus über die Schnittstelle setzen (2026-12-29): funktioniert (F-046 bis F-048)
+- [ ] **O-20 Masse für das Gehäuse:** Stange, Potis, Drehknöpfe, Taster und Display vom Nutzer gemessen und übernommen (2026-12-29). Offen: Potikörper, genauer Eckradius; Liste in `CAD/README.md`
 
 ## Risiken
 - Das WLAN der Lampe ist im jetzigen Zustand offen: Wer in Reichweite ist, kann sie steuern (F-040, F-042).

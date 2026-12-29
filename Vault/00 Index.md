@@ -12,4 +12,6 @@ Projektgedächtnis (Obsidian-kompatibel) für **DeskLamp**: ein Elgato Key Light
 - `Docs/reverse-engineering/board.md` – Platine und Bausteine
 - `Docs/reverse-engineering/measurement-plan.md` – Messplan
 - `Docs/stock-http-api.md` – lokale Schnittstelle der Original-Lampe
+- `tools/pico-panel/README.md` – Bedienpult mit Pico W
+- `CAD/README.md` – Gehäuse des Bedienpults
 - `CLAUDE.md` – Arbeitsregeln

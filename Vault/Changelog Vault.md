@@ -12,5 +12,7 @@
 - 2026-12-29 – Bedienpult mit Pico W, Display, zwei Tastern und drei Potis: MicroPython 1.29.0 und Testprogramm aufgespielt (`tools/pico-panel/`). Display und Taster funktionieren, die Potis liefern nach einer Korrektur der Verdrahtung Werte (bis 100 % laut Nutzer, im Protokoll des Pico bisher höchstens 64, 62 und 90 %). Nicht mit der Lampe verbunden, Controller-Entscheid bleibt offen.
 - 2026-12-29 – Farbtemperatur und Ein/Aus über die Schnittstelle geprüft (F-046 bis F-048, O-19). Bedienpult steuert die Lampe über deren WLAN; Code geprüft, Befunde behoben. Handtest am Gerät vom Nutzer bestätigt («Alles klappt»): Potis, Ein/Aus mit Überblenden, Speichern und Abrufen, Wiederfinden nach dem Ausschalten der Lampe.
 - 2026-12-29 – Streifenraster-Aufbau für das Bedienpult geplant (`tools/pico-panel/stripboard/`): 26 Trennstellen, 5 Drahtbrücken, Netze per Skript geprüft. Noch nicht aufgebaut.
+- 2026-12-29 – Gehäuse als Schaltpult für den Lampenfuss parametrisch in Fusion konstruiert (`CAD/`), Lochraster-Plan dafür gekürzt und um eine Tasterplatine ergänzt. Im Modell kollisionsfrei, noch nicht gedruckt; mehrere Masse sind Annahmen (O-20).
+- 2026-12-29 – Gemessene Masse ins Gehäuse übernommen; Schlitze für den Haltestift der Potis und Freiraum für die Lötstellen des Displays ergänzt (O-20).
 
 Zurück: [[00 Index]]

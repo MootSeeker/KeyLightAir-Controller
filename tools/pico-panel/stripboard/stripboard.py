@@ -9,6 +9,8 @@ import itertools
 import pathlib
 
 STRIPS, COLUMNS = range(3, 35), range(1, 43)
+KEEP_STRIP, KEEP_COLUMN = 8, 11  # the board is sawn off below strip 8 and left of column 11 for the console
+SCREWS = [(33, 12), (33, 41), (9, 12), (9, 41)]  # drill 2.9 mm, same places as in CAD/src/console_fusion.py
 
 PICO_LEFT, PICO_RIGHT = 19, 26  # columns of pins 1-20 and 40-21, USB at strip 34
 PICO_NAMES = {
@@ -31,12 +33,20 @@ CUTS_5V = [(34, 27), (33, 27)]  # keeps the 5 V strips short
 CUTS = CUTS_PICO + CUTS_LEFT + CUTS_5V
 
 DISPLAY = {"GND": (30, 14), "VIN": (29, 14), "SCL": (28, 14), "SDA": (27, 14)}
-# legs on the same strip are connected inside the button
-BUTTONS = {"T1": {"sig": (20, 5), "gnd": (22, 5)}, "T2": {"sig": (15, 5), "gnd": (17, 5)}}
-BUTTON_SPAN = 3
-RESISTORS = {"R1": ((16, 12), (11, 12)), "R2": ((15, 10), (11, 10))}
+# wires to the button board in the lid
+BUTTONS = {"T1": {"sig": (20, 13), "gnd": (22, 13)}, "T2": {"sig": (15, 13), "gnd": (17, 13)}}
+RESISTORS = {"R1": ((16, 12), (11, 12)), "R2": ((15, 14), (11, 14))}
+
+# Button board: 7 strips x 27 holes from the small stripboard, own numbering, seen from the component side.
+# Legs on the same strip are connected inside the button. The screw heads sit on the copper side,
+# so the strips around all three screws are cut off.
+B_STRIPS, B_COLUMNS = range(1, 8), range(1, 28)
+B_SCREWS = [(4, 2), (4, 14), (4, 26)]
+B_BUTTONS = {"T1": {"sig": [(3, 6), (3, 9)], "gnd": [(5, 6), (5, 9)]}, "T2": {"sig": [(3, 19), (3, 22)], "gnd": [(5, 19), (5, 22)]}}
+B_WIRES = {"T1": {"sig": (3, 10), "gnd": (5, 10)}, "T2": {"sig": (3, 18), "gnd": (5, 18)}}
+B_CUTS = [(s, c) for s in (3, 5) for c in (4, 12, 16, 24)]
 POTS = {
-    "P1": {"-": (32, 40), "+": (30, 40), "W": (25, 40)},
+    "P1": {"-": (32, 39), "+": (30, 39), "W": (25, 39)},
     "P2": {"-": (32, 36), "+": (30, 36), "W": (26, 36)},
     "P3": {"-": (32, 32), "+": (30, 32), "W": (28, 32)},
 }
@@ -67,7 +77,7 @@ def terminals():
     t.update({"Display." + n: [h] for n, h in DISPLAY.items()})
     for name, b in BUTTONS.items():
         for leg, (s, c) in b.items():
-            t["%s.%s" % (name, leg)] = [(s, c), (s, c + BUTTON_SPAN)]
+            t["%s.%s" % (name, leg)] = [(s, c)]
     for name, (a, b) in RESISTORS.items():
         t[name + ".a"], t[name + ".b"] = [a], [b]
     for name, p in POTS.items():
@@ -85,8 +95,11 @@ def check(cuts=CUTS, links=LINKS):
             errors.append("hole used twice: %s" % (h,))
         if h in cuts:
             errors.append("hole is cut: %s" % (h,))
+    for h in used:
+        if any(max(abs(h[0] - a), abs(h[1] - b)) < 2 for a, b in SCREWS):
+            errors.append("under a screw: %s" % (h,))
     for s, c in used + list(cuts):
-        if s not in STRIPS or c not in COLUMNS:
+        if s not in STRIPS or c not in COLUMNS or s < KEEP_STRIP or c < KEEP_COLUMN:
             errors.append("outside the board: %s" % ((s, c),))
 
     parent = {(s, c): (s, c) for s in STRIPS for c in COLUMNS}
@@ -102,9 +115,6 @@ def check(cuts=CUTS, links=LINKS):
                 parent[find((s, c))] = find((s, c + 1))
     for a, b, _ in links.values():
         parent[find(a)] = find(b)
-    for name, holes in term.items():  # joined inside the part
-        if name[-4:] in (".sig", ".gnd"):
-            parent[find(holes[0])] = find(holes[1])
     grounds = ["Pico.%d" % p for p, n in PICO_NAMES.items() if n == "GND"]
     for g in grounds:
         parent[find(term[g][0])] = find(term["Pico.38"][0])
@@ -120,6 +130,26 @@ def check(cuts=CUTS, links=LINKS):
     return errors
 
 
+def check_buttons(cuts=B_CUTS):
+    """Every wire must reach both legs of its own contact and nothing else, screws must touch no net."""
+    errors, owner = [], {}
+    for t, legs in B_BUTTONS.items():
+        for leg, holes in legs.items():
+            net = t + "." + leg
+            for s, c in holes + [B_WIRES[t][leg]]:
+                if (s, c) in cuts or owner.get((s, c), net) != net:
+                    errors.append("hole not free: %s" % ((s, c),))
+                for d in (1, -1):  # walk along the copper
+                    k = c
+                    while k in B_COLUMNS and (s, k) not in cuts:
+                        if owner.setdefault((s, k), net) != net:
+                            errors.append("SHORT %s - %s" % (net, owner[s, k]))
+                        k += d
+    for s, c in B_SCREWS:
+        errors += ["screw head on %s" % n for (a, b), n in owner.items() if abs(a - s) <= 1 and abs(b - c) <= 1]
+    return errors
+
+
 def self_test():
     """Every cut that separates two nets and every link must be missed by the check."""
     needless = [c for c in CUTS if not check(cuts=[x for x in CUTS if x != c])]
@@ -127,6 +157,8 @@ def self_test():
     assert sorted(needless) == sorted(CUTS_5V + [(17, 22), (22, 22), (32, 22)]), needless
     for name in LINKS:
         assert check(links={k: v for k, v in LINKS.items() if k != name}), name
+    for cut in B_CUTS:
+        assert check_buttons([x for x in B_CUTS if x != cut]), cut
 
 
 COL = {"GND": "#1f4fbf", "3V3": "#d0202c", "SDA": "#16915a", "SCL": "#c79a00", "sig": "#e07010"}
@@ -146,6 +178,15 @@ def base(ax, copper):
         if c == 1 or c % 2 == 0:
             for y in (1.0, 35.6):
                 ax.text(c, y, str(c), ha="center", va="center", fontsize=8, weight="bold" if c % 5 == 0 else None)
+    grey = dict(fc="#777", ec="none", alpha=.55, zorder=8)
+    ax.add_patch(Rectangle((-3.6, 1.6), KEEP_COLUMN - .5 + 3.6, 33.4, **grey))
+    ax.add_patch(Rectangle((KEEP_COLUMN - .5, 1.6), 42.8 - KEEP_COLUMN + .5, KEEP_STRIP - .5 - 1.6, **grey))
+    ax.plot([KEEP_COLUMN - .5] * 2, [KEEP_STRIP - .5, 35], color="black", lw=2.5, ls="--", zorder=9)
+    ax.plot([KEEP_COLUMN - .5, 42.8], [KEEP_STRIP - .5] * 2, color="black", lw=2.5, ls="--", zorder=9)
+    ax.text(3.6, 18, "ABSÄGEN\nlinks von Spalte 11", ha="center", va="center", fontsize=12, weight="bold", color="white", zorder=10)
+    ax.text(27, 4.6, "ABSÄGEN: Bahnen 3 bis 7", ha="center", va="center", fontsize=12, weight="bold", color="white", zorder=10)
+    for s, c in SCREWS:
+        ax.add_patch(Circle((c, s), .57, fc="white", ec="black", lw=2, zorder=9))
     ax.set_xlim(-4.2, 43.4)
     ax.set_ylim(36.4, 0.3) if copper else ax.set_ylim(0.3, 36.4)
     ax.set_aspect("equal")
@@ -172,9 +213,9 @@ def draw_copper(path):
         ax.add_patch(Circle((c, s), 0.3, fc="none", ec="#0a7a30", lw=1.2, zorder=4))
     box = dict(fc="white", ec="none", alpha=.9, pad=1.5)
     ax.text(22, 13.2, "ROT: 20 Trennungen\nSpalte 22, Bahnen 15–34", color="#d0202c", ha="center", va="center", fontsize=11, weight="bold", bbox=box, zorder=6)
-    ax.text(9, 24.5, "BLAU: 4 Trennungen, Spalte 17\nBahnen 20, 27, 29, 30", color="#1f4fbf", ha="center", va="center", fontsize=11, weight="bold", bbox=box, zorder=6)
+    ax.text(14.8, 24.3, "BLAU: Spalte 17\n20, 27, 29, 30", color="#1f4fbf", ha="center", va="center", fontsize=11, weight="bold", bbox=box, zorder=6)
     ax.text(35.2, 34, "VIOLETT: 2 Trennungen, Spalte 27\nBahnen 33, 34", color="#7a1fa0", ha="center", va="center", fontsize=11, weight="bold", bbox=box, zorder=6)
-    ax.set_title("KUPFERSEITE – hier trennen (26 Stellen)\nBahn 3 oben, aufgedruckte Nummern links. Schwarze Kreise: Pico-Pins, grüne: übrige Lötstellen",
+    ax.set_title("KUPFERSEITE – hier trennen (26 Stellen), 4 Löcher 2,9 mm bohren\nBahn 3 oben, aufgedruckte Nummern links. Schwarze Kreise: Pico-Pins, grüne: übrige Lötstellen",
                  fontsize=13, weight="bold")
     fig.savefig(path, dpi=130, bbox_inches="tight")
     plt.close(fig)
@@ -209,28 +250,20 @@ def draw_parts(path):
         ax.text(c + (.5 if left else -.5), s, "%s" % PICO_NAMES[p], ha="left" if left else "right", va="center",
                 fontsize=6.5, color="white", weight="bold" if p in pin_color else None, zorder=6)
 
-    # display 27 x 27 mm, pins 2 mm from its edge
-    ax.add_patch(Rectangle((14.8 - 10.63, 28.5 - 5.31), 10.63, 10.63, fc="#222c44", ec="black", alpha=.88, zorder=3))
-    ax.text(8.7, 28.5, "Display\n(oberer Rand rechts)", ha="center", va="center", fontsize=11, weight="bold", color="white", zorder=5, rotation=-90)
     for n, h in DISPLAY.items():
         dot(h, COL.get({"VIN": "3V3"}.get(n, n)))
-        ax.text(h[1] - .5, h[0], n, ha="right", va="center", fontsize=8, color="white", weight="bold", zorder=6)
+        ax.text(h[1] - .5, h[0], n, ha="right", va="center", fontsize=9, weight="bold", zorder=6)
+    ax.text(12.6, 31.7, "Kabel Display", ha="center", va="center", fontsize=9, weight="bold", zorder=6)
     for name, b in BUTTONS.items():
-        s, c = (b["sig"][0] + b["gnd"][0]) / 2, b["sig"][1] + 1.5
-        ax.add_patch(Rectangle((c - 1.18, s - 1.18), 2.36, 2.36, fc="#555", ec="black", zorder=3))
-        ax.add_patch(Circle((c, s), .65, fc="#111", zorder=4))
-        ax.text(c, s, name, ha="center", va="center", fontsize=9, color="white", weight="bold", zorder=5)
-        for leg, (ls, lc) in b.items():
-            for h in ((ls, lc), (ls, lc + BUTTON_SPAN)):
-                dot(h, COL["GND"] if leg == "gnd" else COL["sig"])
-    ax.text(4.2, 21, "T1 Ein/Aus", ha="right", va="center", fontsize=9, weight="bold", zorder=5)
-    ax.text(4.2, 16, "T2 Speicher", ha="right", va="center", fontsize=9, weight="bold", zorder=5)
+        for leg, h in b.items():
+            dot(h, COL["GND"] if leg == "gnd" else COL["sig"])
+            ax.text(h[1] - .5, h[0], name + (" −" if leg == "gnd" else ""), ha="right", va="center", fontsize=9, weight="bold", zorder=6)
     for name, (a, b) in RESISTORS.items():
         ax.plot([a[1], b[1]], [a[0], b[0]], color="#777", lw=2, zorder=5)
         m = (a[0] + b[0]) / 2
         ax.add_patch(FancyBboxPatch((a[1] - .32, m - 1.2), .64, 2.4, boxstyle="round,pad=0.05", fc="#e6c88f", ec="#7a5a20", zorder=6))
         dot(a, COL["sig"]), dot(b, COL["3V3"])
-        ax.text(a[1] - .6, m, name + "\n10k", ha="right", va="center", fontsize=8, weight="bold", zorder=7)
+        ax.text(a[1], m, name, rotation=90, ha="center", va="center", fontsize=8, weight="bold", zorder=7)
     net_of = {"D1": "3V3", "D2": "3V3", "D3": "GND", "D4": "SDA", "D5": "sig"}
     label = {"D1": (28.6, 18), "D2": (14.4, 19), "D3": (16.7, 31), "D4": (17.6, 27.5), "D5": (16.6, 18.5)}
     for name, (a, b, _) in LINKS.items():
@@ -248,16 +281,57 @@ def draw_parts(path):
             ax.text(h[1] + .5, h[0], {"-": "−", "+": "+", "W": "Mitte"}[k], ha="left", va="center", fontsize=9, weight="bold", zorder=10)
         ax.text(p["-"][1], 33.6, "%s\n%s" % (name, role[name]), ha="center", va="center", fontsize=9, weight="bold", zorder=10,
                 bbox=dict(fc="white", ec="#888", pad=1.5))
-    ax.text(35.5, 11, "Bahn 11 = 3,3 V", ha="center", va="center", fontsize=9, color=COL["3V3"], weight="bold")
+    ax.text(35.5, 12, "Bahn 11 = 3,3 V, R1 und R2 = 10 kΩ", ha="center", va="center", fontsize=9, color=COL["3V3"], weight="bold")
     ax.text(38, 23, "Potis: Drähte anlöten", ha="center", va="center", fontsize=9)
-    ax.set_title("BESTÜCKUNGSSEITE – Bauteile und Drahtbrücken (Bahn 34 oben, Randstreifen links)\n"
+    ax.set_title("BESTÜCKUNGSSEITE – Hauptplatine gekürzt für das Gehäuse (Bahn 34 oben)\n"
                  "Blau GND · Rot 3,3 V · Grün SDA · Gelb SCL · Orange Taster und Schleifer", fontsize=13, weight="bold")
     fig.savefig(path, dpi=130, bbox_inches="tight")
     plt.close(fig)
 
 
+def draw_buttons(path):
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Circle, Rectangle
+
+    fig, axes = plt.subplots(2, 1, figsize=(13, 8.6))
+    for ax, copper in zip(axes, (True, False)):
+        ax.add_patch(Rectangle((.5, .5), 27, 7, fc="#f3e9b8", ec="#8a7a40", lw=1.5))
+        for s in B_STRIPS:
+            ax.add_patch(Rectangle((.5, s - .4), 27, .8, fc="#d99a5b" if copper else "#ecd9a4", ec="none"))
+            ax.text(0, s, str(s), ha="center", va="center", fontsize=9)
+            for c in B_COLUMNS:
+                ax.add_patch(Circle((c, s), .14, fc="#4a3a20", ec="none"))
+        for c in B_COLUMNS:
+            ax.text(c, 8, str(c), ha="center", va="center", fontsize=8)
+        for s, c in B_SCREWS:
+            ax.add_patch(Circle((c, s), .57, fc="white", ec="black", lw=2, zorder=5))
+        if copper:
+            for s, c in B_CUTS:
+                ax.add_patch(Rectangle((c - .45, s - .42), .9, .84, fc="white", ec="none", zorder=3))
+                for d in (1, -1):
+                    ax.plot([c - .4, c + .4], [s - .4 * d, s + .4 * d], color="#d0202c", lw=3, zorder=4)
+        for t, legs in B_BUTTONS.items():
+            if not copper:
+                x = (legs["sig"][0][1] + legs["sig"][1][1]) / 2
+                ax.add_patch(Rectangle((x - 1.18, 2.82), 2.36, 2.36, fc="#555", ec="black", zorder=3))
+                ax.text(x, 4, t, ha="center", va="center", color="white", weight="bold", zorder=4)
+            for leg, holes in legs.items():
+                for s, c in holes:
+                    ax.add_patch(Circle((c, s), .3, fc="#ddd", ec="black", zorder=6))
+                s, c = B_WIRES[t][leg]
+                ax.add_patch(Circle((c, s), .32, fc=COL["GND"] if leg == "gnd" else COL["sig"], ec="black", zorder=6))
+        ax.set_xlim(-.8, 28.2)
+        ax.set_ylim(8.6, 0) if copper else ax.set_ylim(0, 8.6)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.set_title("KUPFERSEITE: 8 Trennungen, Bahnen 3 und 5, Spalten 4, 12, 16, 24 · Schraubenlöcher 2,9 mm: Bahn 4, Spalten 2, 14, 26" if copper
+                     else "BESTÜCKUNGSSEITE: graue Beine = Taster, blau = GND-Draht, orange = Signal-Draht (Bahn 7 oben)", fontsize=11, weight="bold")
+    fig.savefig(path, dpi=120, bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
-    found = check()
+    found = check() + check_buttons()
     if found:
         raise SystemExit("\n".join(found))
     self_test()
@@ -265,3 +339,4 @@ if __name__ == "__main__":
     here = pathlib.Path(__file__).parent
     draw_copper(here / "copper-cuts.png")
     draw_parts(here / "parts.png")
+    draw_buttons(here / "button-board.png")
