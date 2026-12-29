@@ -21,5 +21,6 @@
 - 2026-12-29 – Rundung der Oberkante durch eine Fase ersetzt (rund 45°, zum Druckbett 49 bis 53°), Fasen an Fenster und Tasten steiler: Der Slicer setzte dort rundherum Stützen. In Bambu Studio alt gegen neu verglichen.
 - 2026-12-29 – Firmware des Bedienpults fertiggestellt: Watchdog, Tests am PC mit simulierter Lampe (`test_main.py`), Selbsttest am Gerät (`selftest.py`). Fehler behoben: Ein Regler konnte nach dem Drehen dauerhaft als bewegt gelten. Nach fünf Verbindungsversuchen ohne Antwort war keine neue Verbindung mehr möglich (`ENOMEM`, am Pico gemessen). Am Pico und mit der echten Lampe geprüft; Tasten und Regler mit der neuen Fassung noch nicht von Hand.
 - 2026-12-29 – Gehäuse und Bodenplatte gedruckt (Angabe des Benutzers, Passung noch nicht gemeldet). Restliche Druckteile (zwei Tastenkappen, Displayhalter) auf einer Platte: `CAD/export/kleinteile.3mf`, in Bambu Studio probeweise ohne Stützen gesliced.
+- 2026-12-29 – Für die Veröffentlichung auf GitHub vorbereitet (`MootSeeker/KeyLightAir-Controller`): README mit gerenderten Bildern (`CAD/src/render.py`), Lizenzen, `.gitignore`.
 
 Zurück: [[00 Index]]

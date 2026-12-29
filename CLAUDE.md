@@ -21,11 +21,13 @@ Docs/reverse-engineering/raw/       original evidence that may be published (pho
 Docs/reverse-engineering/private/   git-ignored: firmware dumps, network captures, anything with credentials or serial numbers
 Docs/stock-http-api.md              local HTTP API of the original lamp
 Docs/datasheets/                    vendor datasheets
+CAD/                                console for the lamp foot: scripts, exports, building guide
+tools/pico-panel/                   Pico W panel: firmware, tests, stripboard layout
 Vault/                              project memory
 .claude/                            own skills, subagents, hooks
 ```
 
-Later, when the phase is reached: `Hardware/` (KiCad), `Firmware/`, `CAD/`, `tools/`. Scratch output goes to `build/` (git-ignored).
+Later, when the phase is reached: `Hardware/` (KiCad), `Firmware/`. Scratch output goes to `build/` (git-ignored).
 
 ## Evidence levels
 

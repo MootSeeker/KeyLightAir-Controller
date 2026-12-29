@@ -5,9 +5,33 @@ Docs/reverse-engineering/private/*
 *.pcapng
 .env
 .env.*
+secrets.py
 
 # Claude Code: per-user settings
 .claude/settings.local.json
+
+# Generated output
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# MicroPython: firmware images and data written by the panel
+*.uf2
+preset.txt
+preset.txt.new
+
+# CAD and 3D printing: backups and sliced files (the models in CAD/export/ are versioned)
+*.f3d
+*.f3z
+*.blend[0-9]*
+*.gcode
+*.gcode.3mf
 
 # KiCad local settings, caches, backups
 *.kicad_prl
@@ -18,17 +42,11 @@ _autosave-*
 fp-info-cache
 .history/
 
-# Generated output
-build/
-
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-
 # Editor and OS
 .vscode/
+.idea/
 Vault/.obsidian/
+*.swp
 .DS_Store
 Thumbs.db
+desktop.ini

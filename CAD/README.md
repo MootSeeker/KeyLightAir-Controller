@@ -17,6 +17,7 @@ The master is the parametric Fusion design "DeskLamp Schaltpult" in the Fusion p
 - `src/two_colour.py` joins case and lettering to `export/gehaeuse-mit-schrift.3mf`, caps and symbols to `export/tasten-mit-symbol.3mf`, and puts caps and display retainer on one plate, `export/kleinteile.3mf` (after the export; numpy)
 - `export/` each printed part, the lettering and the symbols as STL and STEP, plus `schaltpult.step` with everything including the electronics
 - `src/console_dump.py` (in Fusion) writes the geometry to `build/cad.json`; then `python CAD/src/guide.py` (numpy, matplotlib; helper `src/drawing.py`) draws the guide. Run both again after a change of the design or the stripboard
+- `src/render.py` renders the pictures of the main README from `build/cad.json` (Blender 5.3)
 
 ## Dimensions
 
