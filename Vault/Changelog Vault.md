@@ -2,5 +2,15 @@
 
 - 2026-12-23 – Projekt eingerichtet: `CLAUDE.md`, eigene Agents, Skills und Hooks, Faktenregister aus öffentlichen Quellen. An der Lampe wurde noch nichts geöffnet oder gemessen.
 - 2026-12-23 – Skills von Anthropic freigegeben (`guard-skill.mjs`, `CLAUDE.md`), siehe [[Entscheidungen]].
+- 2026-12-23 – Modell geklärt: Original mit eigenem Netzteil (O-01, F-008).
+- 2026-12-23 – Messplan für ein Multimeter geschrieben (O-03, O-12); Signalanalyse damit nicht möglich (O-13).
+- 2026-12-23 – Modellnummer 20LAB9901 am Typenschild bestätigt (F-009).
+- 2026-12-23 – FCC-Fotos ausgewertet: Dexatek-Platine, RTL8711AM, vermutlich PCA9635, LED-Strom über 3-Ω-Widerstände; Messplan konkretisiert.
+- 2026-12-23 – Funktionstest bestanden, Netzteilspannung wie erwartet, Plus innen (F-010). Nächster Schritt: Lampe öffnen.
+- 2026-12-29 – Lampe über ihr eigenes WLAN lesend abgefragt: Firmware 1.0.3, lokale Schnittstelle antwortet (F-040 bis F-044, O-17).
+- 2026-12-29 – Helligkeit über die Schnittstelle von 10 bis 100 % gefahren, alle Werte übernommen (F-045, O-18).
+- 2026-12-29 – Bedienpult mit Pico W, Display, zwei Tastern und drei Potis: MicroPython 1.29.0 und Testprogramm aufgespielt (`tools/pico-panel/`). Display und Taster funktionieren, die Potis liefern nach einer Korrektur der Verdrahtung Werte (bis 100 % laut Nutzer, im Protokoll des Pico bisher höchstens 64, 62 und 90 %). Nicht mit der Lampe verbunden, Controller-Entscheid bleibt offen.
+- 2026-12-29 – Farbtemperatur und Ein/Aus über die Schnittstelle geprüft (F-046 bis F-048, O-19). Bedienpult steuert die Lampe über deren WLAN; Code geprüft, Befunde behoben. Handtest am Gerät vom Nutzer bestätigt («Alles klappt»): Potis, Ein/Aus mit Überblenden, Speichern und Abrufen, Wiederfinden nach dem Ausschalten der Lampe.
+- 2026-12-29 – Streifenraster-Aufbau für das Bedienpult geplant (`tools/pico-panel/stripboard/`): 26 Trennstellen, 5 Drahtbrücken, Netze per Skript geprüft. Noch nicht aufgebaut.
 
 Zurück: [[00 Index]]

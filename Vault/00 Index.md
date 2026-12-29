@@ -9,5 +9,7 @@ Projektgedächtnis (Obsidian-kompatibel) für **DeskLamp**: ein Elgato Key Light
 
 ## Technische Dokumente im Repo
 - `Docs/reverse-engineering/facts.md` – alle Fakten zur Lampe mit Belegstufe
+- `Docs/reverse-engineering/board.md` – Platine und Bausteine
+- `Docs/reverse-engineering/measurement-plan.md` – Messplan
 - `Docs/stock-http-api.md` – lokale Schnittstelle der Original-Lampe
 - `CLAUDE.md` – Arbeitsregeln

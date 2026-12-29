@@ -2,16 +2,24 @@
 
 The original firmware can already be controlled in the local network, without a cloud. Useful as a workaround until our electronics exist, and as a stimulus while measuring (set a known brightness, capture the bus).
 
-**Level: DOCUMENTED** by community sources, not checked on our lamp. No official documentation was found. Values may change with a firmware update.
+**Level: DOCUMENTED** by community sources, unless marked otherwise. The three GET requests are **MEASURED** on our lamp with firmware 1.0.3 (F-040 to F-044, 2026-12-29), and so is setting the brightness with `PUT /lights` (F-045). Setting `temperature` and `on` is checked as well (F-046 to F-048); mDNS discovery is not. No official documentation was found. Values may change with a firmware update.
 
 - Discovery: mDNS service `_elg._tcp`
 - Base URL: `http://<lamp>:9123/elgato`, no authentication
 - `GET /accessory-info`: product name, `hardwareBoardType`, firmware version, serial number
 - `GET /lights`, `PUT /lights`: state
-- `GET /lights/settings`: exists; fields unknown
+- `GET /lights/settings`: power-on behaviour and transition times (response of our lamp below)
+- Without a configured network the lamp opens its own open access point and answers at `192.168.62.1` (seen on our lamp)
 
 ```json
 { "numberOfLights": 1, "lights": [ { "on": 1, "brightness": 20, "temperature": 213 } ] }
+```
+
+`GET /lights/settings` on our lamp. The meaning is inferred from the names; what `powerOnBehavior` 1 does and which other values exist is unknown.
+
+```json
+{ "powerOnBehavior": 1, "powerOnBrightness": 20, "powerOnTemperature": 213,
+  "switchOnDurationMs": 100, "switchOffDurationMs": 300, "colorChangeDurationMs": 100 }
 ```
 
 | Field | Range | Meaning |
