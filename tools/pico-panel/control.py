@@ -78,7 +78,8 @@ class Pot:
             self.moved_at = None
             self.ref = self.smooth  # same distance to the threshold in both directions
         delta = self.smooth - self.ref
-        if abs(delta) <= (POT_MOVE if self.moved_at is None else POT_FOLLOW):
+        # + 1: ref is set exactly POT_FOLLOW away, rounding alone must not count as movement
+        if abs(delta) <= (POT_MOVE if self.moved_at is None else POT_FOLLOW + 1):
             return False
         self.ref = self.smooth - POT_FOLLOW if delta > 0 else self.smooth + POT_FOLLOW
         self.moved_at = now

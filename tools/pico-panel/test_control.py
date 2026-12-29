@@ -54,8 +54,15 @@ class PotTest(unittest.TestCase):
         p = self.settled(30000)
         for i in range(200):
             p.update(40000 + rng.randint(-460, 460), 1000 + i * 14)
-        late = [p.update(40000 + rng.randint(-460, 460), 4000 + i * 14) for i in range(20000)]
-        self.assertFalse(any(late))
+        self.assertFalse(any(p.update(40000 + rng.randint(-460, 460), 4000 + i * 14) for i in range(20000)))
+
+    def test_quiet_signal_ends_the_movement(self):
+        # rounding must not keep the knob "turning": it would overrule changes made elsewhere
+        for raw in range(1000, 65000, 3777):
+            p = self.settled(30000)
+            for now in range(1000, 5000, 20):
+                p.update(raw, now)
+            self.assertFalse(any(p.update(raw, now) for now in range(5000, 6000, 20)), raw)
 
     def test_outlier_at_start(self):
         p = c.Pot()
@@ -99,6 +106,8 @@ class ButtonTest(unittest.TestCase):
 
     def test_bounce(self):
         self.assertEqual(self.run_levels([(0, 10), (1, 10), (0, 10), (1, 100)]), [])
+        self.assertEqual(self.run_levels([(0, 20), (1, 20), (0, 20), (1, 100)]), [])
+        self.assertEqual(self.run_levels([(0, 200), (1, 20), (0, 20), (1, 100)]), ["press", "short"])
 
 
 class Parse(unittest.TestCase):

@@ -3,6 +3,7 @@
 Not wired to the lamp. Pins and operation: README.md. Runs on MicroPython 1.29.0.
 """
 import asyncio
+import gc
 import json
 import os
 import sys
@@ -33,6 +34,26 @@ OLED_ADDR = 0x3C
 WIDTH, HEIGHT = 128, 64
 NOTE_MS = 1500
 REFRESH_MS = 5000  # a display that lost power briefly comes back by itself
+
+WATCHDOG_MS = 8000  # the RP2040 allows 8388 at most
+LAMP_TASK_MAX_MS = 30000  # longest silence of the network task; joining and a timeout take less
+
+
+class Watchdog:
+    """Resets the Pico when the program hangs. The lamp keeps its state meanwhile."""
+
+    # RP2040 datasheet: WATCHDOG_CTRL, alias that clears bits; bit 30 is ENABLE
+    CTRL_CLEAR, ENABLE = 0x40058000 + 0x3000, 1 << 30
+
+    def __init__(self):
+        self.wdt = machine.WDT(timeout=WATCHDOG_MS)
+
+    def feed(self):
+        self.wdt.feed()
+
+    def stop(self):
+        """Only for Ctrl-C: otherwise it would cut off the PC while files are copied."""
+        machine.mem32[self.CTRL_CLEAR] = self.ENABLE
 
 
 class Oled:
@@ -83,6 +104,7 @@ class Panel:
         self.note_at = 0
         self.shown = None
         self.refreshed_at = time.ticks_ms()
+        self.lamp_alive_at = time.ticks_ms()
 
     def load_preset(self):
         try:
@@ -156,11 +178,17 @@ class Panel:
         fb.text("Fade    %d.%d s" % (view[3] // 1000, view[3] % 1000 // 100), 0, 55)
         self.shown = view if self.oled.show() else None
 
-    async def ui(self):
+    def alive(self):
+        """Called by the network task."""
+        self.lamp_alive_at = time.ticks_ms()
+
+    async def ui(self, dog):
         while True:
             now = time.ticks_ms()
             self.read_inputs(now)
             self.draw(now)
+            if time.ticks_diff(now, self.lamp_alive_at) < LAMP_TASK_MAX_MS:
+                dog.feed()  # both tasks are running
             await asyncio.sleep_ms(10)
 
 
@@ -201,10 +229,18 @@ async def http(method, body=b""):
 
 
 async def request(method, body=b""):
+    failed = True
     try:
-        return await asyncio.wait_for(http(method, body), HTTP_TIMEOUT_S)
+        state = await asyncio.wait_for(http(method, body), HTTP_TIMEOUT_S)
+        failed = False
+        return state
     except asyncio.TimeoutError:
         raise OSError("timeout")
+    finally:
+        if failed:
+            # A connection cancelled while it is being set up is closed only by the garbage
+            # collector. Without this no new one is possible after five of them (measured).
+            gc.collect()
 
 
 async def join(wlan, panel):
@@ -236,6 +272,7 @@ async def lamp(panel):
     failures = 0
     last_poll = None
     while True:
+        panel.alive()
         change = None
         try:
             if not wlan.isconnected():
@@ -276,16 +313,26 @@ async def lamp(panel):
             await asyncio.sleep(1)
 
 
-async def main():
+async def main(dog):
     panel = Panel()
     panel.load_preset()
-    await asyncio.gather(panel.ui(), lamp(panel))
+    await asyncio.gather(panel.ui(dog), lamp(panel))
+
+
+def run():
+    dog = Watchdog()
+    try:
+        try:
+            asyncio.run(main(dog))
+        except Exception as e:
+            sys.print_exception(e)
+            dog.feed()
+            time.sleep(5)
+            machine.reset()
+    except KeyboardInterrupt:  # mpremote
+        dog.stop()
+        raise
 
 
 if __name__ == "__main__":
-    try:
-        asyncio.run(main())
-    except Exception as e:  # not KeyboardInterrupt: mpremote needs it
-        sys.print_exception(e)
-        time.sleep(5)
-        machine.reset()
+    run()

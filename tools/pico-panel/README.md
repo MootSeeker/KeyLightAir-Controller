@@ -27,8 +27,10 @@ Pin 33 between the wipers is AGND: a wiper there can short the supply. Never use
 
 ## Files
 
-- `control.py` logic without hardware, tested on the PC: `python -m unittest discover -s tools/pico-panel`
-- `main.py` display, inputs, Wi-Fi, HTTP
+- `control.py` logic without hardware
+- `main.py` display, inputs, Wi-Fi, HTTP, watchdog
+- `test_control.py`, `test_main.py` tests on the PC, the second one with simulated hardware and a simulated lamp
+- `selftest.py` tests on the Pico, see below
 - `wiring_test.py` shows raw knob positions and button counts: `python -m mpremote run tools/pico-panel/wiring_test.py`
 
 ## Setup (Windows)
@@ -37,6 +39,30 @@ Pin 33 between the wipers is AGND: a wiper there can short the supply. Never use
 2. Hold BOOTSEL while plugging in, copy `RPI_PICO_W-20260824-v1.29.0.uf2` from <https://micropython.org/download/RPI_PICO_W/> to the `RPI-RP2` drive.
    SHA-256 of the file used: `f918c0a082c6daf53e27998b7f990ba5f065db2e298b21a34024532a20786794`
 3. `python -m mpremote fs cp tools/pico-panel/control.py tools/pico-panel/main.py : + reset`
+
+## Tests
+
+On the PC, nothing connected (about 20 s): `python -m unittest discover -s tools/pico-panel`
+
+On the Pico, started from the PC, nothing is installed. Afterwards restart the panel with `python -m mpremote reset`.
+
+```powershell
+python -m mpremote mount tools/pico-panel exec "import selftest; selftest.auto()"
+```
+
+```powershell
+python -m mpremote mount tools/pico-panel exec "import selftest; selftest.lamp()"
+```
+
+```powershell
+python -m mpremote mount tools/pico-panel exec "import selftest; selftest.hands()"
+```
+
+- `auto`: logic with the Pico's own floats, display, inputs at rest, preset file, memory. Do not touch the knobs.
+- `lamp`: joins the lamp, changes it for about 20 s and restores its state (not after Ctrl-C), then checks that dead connections do not block new ones
+- `hands`: asks for every button and knob; run it after soldering
+
+The watchdog restarts the Pico after 8 s if the program hangs, or if the network task is silent for 30 s. The lamp keeps its state. Ctrl-C from the PC switches the watchdog off until the next reset, so files can be copied.
 
 ## Stripboard
 
