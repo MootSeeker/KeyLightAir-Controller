@@ -14,5 +14,10 @@
 - 2026-12-29 – Streifenraster-Aufbau für das Bedienpult geplant (`tools/pico-panel/stripboard/`): 26 Trennstellen, 5 Drahtbrücken, Netze per Skript geprüft. Noch nicht aufgebaut.
 - 2026-12-29 – Gehäuse als Schaltpult für den Lampenfuss parametrisch in Fusion konstruiert (`CAD/`), Lochraster-Plan dafür gekürzt und um eine Tasterplatine ergänzt. Im Modell kollisionsfrei, noch nicht gedruckt; mehrere Masse sind Annahmen (O-20).
 - 2026-12-29 – Gemessene Masse ins Gehäuse übernommen; Schlitze für den Haltestift der Potis und Freiraum für die Lötstellen des Displays ergänzt (O-20).
+- 2026-12-29 – Gehäuse abgeflacht auf 18 bis 28 mm: Pico ohne Sockel, flachere Mulde, Taschen unter den Potis. Im Modell kollisionsfrei.
+- 2026-12-29 – Potihöhe gemessen (höchstens 11 mm), Gehäuse bleibt unverändert (O-20).
+- 2026-12-29 – Druckbare Bauanleitung erstellt (`CAD/Bauanleitung.pdf`, 15 Blätter mit Zeichnungen, Schablonen 1:1, Verdrahtung und Prüfschritten). Noch nicht am Aufbau erprobt.
+- 2026-12-29 – Beschriftung des Gehäuses und Symbole der Tasten bündig als eigene Körper, 0,6 mm dick für drei Schichten in zweiter Farbe; druckfertige 3MF-Dateien (`gehaeuse-mit-schrift.3mf`, `tasten-mit-symbol.3mf` in `CAD/export/`). Import in Bambu Studio geprüft, noch nicht gedruckt.
+- 2026-12-29 – Rundung der Oberkante durch eine Fase ersetzt (rund 45°, zum Druckbett 49 bis 53°), Fasen an Fenster und Tasten steiler: Der Slicer setzte dort rundherum Stützen. In Bambu Studio alt gegen neu verglichen.
 
 Zurück: [[00 Index]]

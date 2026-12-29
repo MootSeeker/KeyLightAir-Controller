@@ -16,11 +16,12 @@ PARAMS = [
     ("base_w", "200 mm", "mm", "Breite Lampenfuss (Angabe Nutzer)"),
     ("base_d", "200 mm", "mm", "Tiefe Lampenfuss (Angabe Nutzer)"),
     ("corner_r", "65 mm", "mm", "Eckradius, Angabe 60-70: MESSEN"),
-    ("h_front", "32 mm", "mm", "Hoehe vorne"),
-    ("h_rear", "55 mm", "mm", "Hoehe hinten"),
+    ("h_front", "18 mm", "mm", "Hoehe vorne"),
+    ("h_rear", "28 mm", "mm", "Hoehe hinten"),
     ("slope", "atan((h_rear - h_front) / base_d)", "deg", "Neigung der Oberseite"),
     ("wall", "3 mm", "mm", "Wand und Oberseite"),
-    ("edge_r", "2 mm", "mm", "Rundung der oberen Kante"),
+    ("edge_c", "2 mm", "mm", "Fase der oberen Kante, druckt ohne Stuetzen"),
+    ("label_t", "0.6 mm", "mm", "Dicke der buendigen Schrift und Symbole: 3 Schichten zu 0.2 mm"),
     ("pole_d", "22.75 mm", "mm", "Stange (Angabe Nutzer)"),
     ("pole_clear", "0.75 mm", "mm", "Spiel um die Stange, je Seite"),
     ("pole_y", "46 mm", "mm", "Stangenmitte bis Hinterkante, ca., gemessen vom Nutzer"),
@@ -39,7 +40,7 @@ PARAMS = [
     ("boss_y3", "90 mm", "mm", "Dom vorne Mitte"),
     ("boss_x4", "slot_w / 2 + wall + boss_d", "mm", "Dome am Schlitz"), ("boss_y4", "88 mm", "mm", "Dome am Schlitz"),
     ("foot_d", "10.5 mm", "mm", "Mulde Klebefuss"), ("foot_t", "1 mm", "mm", "Tiefe Klebefuss"),
-    ("foot_x", "62 mm", "mm", "Klebefuesse"), ("foot_y", "62 mm", "mm", "Klebefuesse"),
+    ("foot_x", "75 mm", "mm", "Klebefuesse"), ("foot_y", "62 mm", "mm", "Klebefuesse"),
     # knobs
     ("knob_s", "40 mm", "mm", "Knoepfe ab Vorderkante"), ("knob_dx", "50 mm", "mm", "Abstand der Knoepfe"),
     ("knob_d", "27 mm", "mm", "Knoepfe aussen, gemessen"), ("knob_h", "15 mm", "mm", "Knoepfe aussen, gemessen"),
@@ -48,10 +49,11 @@ PARAMS = [
     ("knob_gap", "0.8 mm", "mm", "Spalt unter den aeusseren Knoepfen, folgt aus knob_top"),
     ("knob2_gap", "knob_gap + knob_h - knob2_h", "mm", "Spalt unter dem mittleren Knopf"),
     ("trough_w", "156 mm", "mm", "Mulde"), ("trough_l", "40 mm", "mm", "Mulde"),
-    ("trough_t", "6 mm", "mm", "Tiefe der Mulde"), ("trough_r", "12 mm", "mm", "Mulde"),
+    ("trough_t", "3 mm", "mm", "Tiefe der Mulde"), ("trough_r", "12 mm", "mm", "Mulde"),
     ("pot_thread_d", "6.75 mm", "mm", "Gewinde, gemessen"), ("pot_hole", "pot_thread_d + 0.4 mm", "mm", "Loch fuer Gewinde"),
     ("pot_d", "19 mm", "mm", "Potikoerper, aus Foto 18-19: MESSEN"),
-    ("pot_h", "10 mm", "mm", "Potikoerper: MESSEN"), ("pot_thread", "5.75 mm", "mm", "Gewindelaenge, gemessen"),
+    ("pot_h", "10.2 mm", "mm", "Potikoerper, mit Loetfahnen (0.8) hoechstens 11, gemessen"),
+    ("pot_pocket", "1.6 mm", "mm", "Tasche in der Bodenplatte unter den Potis"), ("pot_thread", "5.75 mm", "mm", "Gewindelaenge, gemessen"),
     ("shaft_d", "5.96 mm", "mm", "Achse, gemessen"), ("shaft_l", "10 mm", "mm", "Achse ueber dem Gewinde, gemessen"),
     ("lug_r", "9 mm", "mm", "Haltestift ab Potimitte, gemessen"), ("lug_w", "2 mm", "mm", "Haltestift Breite, gemessen"),
     ("lug_gap", "0.4 mm", "mm", "Spiel Haltestift"), ("lug_t", "3 mm", "mm", "Schlitz radial, Stiftdicke unbekannt"),
@@ -80,12 +82,12 @@ PARAMS = [
     ("pcb_t", "1.6 mm", "mm", "Lochrasterplatine"),
     # main board, trimmed to strips 8-34 and columns 11-42
     ("mpcb_x", "70.2 mm", "mm", "Hauptplatine gekuerzt"), ("mpcb_y", "82 mm", "mm", "Hauptplatine gekuerzt"),
-    ("mpcb_edge", "1 mm", "mm", "Luft zur Seitenwand"), ("so_h", "5 mm", "mm", "Abstandshalter"),
+    ("mpcb_edge", "1 mm", "mm", "Luft zur Seitenwand"), ("so_h", "3 mm", "mm", "Abstandshalter, Loetseite hoechstens 2.5 mm"),
     ("mpcb_left", "base_w / 2 - wall - mpcb_edge", "mm", "Kante mit USB, links der Mitte"),
     ("grid", "2.54 mm", "mm", "Raster"), ("strip34", "2.9 mm", "mm", "Bahn 34 ab Kante, aus Foto"),
-    ("sock_h", "8.5 mm", "mm", "Buchsenleiste"), ("pin_h", "2.5 mm", "mm", "Kunststoff der Stiftleiste"),
+    ("pin_h", "2.5 mm", "mm", "Kunststoff der Stiftleiste, Pico direkt verloetet"),
     ("pico_y", "mpcb_y / 2 - 12 * grid", "mm", "Pico-Mitte vor der Gehaeusemitte"),
-    ("pico_z", "plate_t + so_h + pcb_t + sock_h + pin_h", "mm", "Unterseite Pico"),
+    ("pico_z", "plate_t + so_h + pcb_t + pin_h", "mm", "Unterseite Pico"),
     ("usb_w", "13 mm", "mm", "USB-Oeffnung"), ("usb_h", "9 mm", "mm", "USB-Oeffnung"),
     ("usb_z", "pico_z + 1 mm + 1.35 mm", "mm", "Mitte der USB-Buchse"),
 ]
@@ -213,8 +215,9 @@ class Part:
 
     def fillet(self, edges, expr, name, chamfer=False):
         if chamfer:
+            # deeper than wide, so that it needs no support when printed on the top face
             i = self.c.features.chamferFeatures.createInput2()
-            i.chamferEdgeSets.addEqualDistanceChamferEdgeSet(edges, real(expr), True)
+            i.chamferEdgeSets.addTwoDistancesChamferEdgeSet(edges, real(expr), real("1.25 * (%s)" % expr), False, True)
             r = self.c.features.chamferFeatures.add(i)
         else:
             i = self.c.features.filletFeatures.createInput()
@@ -395,12 +398,7 @@ def case(design):
     i = c.features.shellFeatures.createInput(bottom, False)
     i.insideThickness = real("wall")
     c.features.shellFeatures.add(i).name = "Wandstaerke"
-    # top edge
-    a = p.val("slope / 1 rad * 1 mm") * 10
-    tops = [f for f in body.faces if f.geometry.surfaceType == ac.SurfaceTypes.PlaneSurfaceType
-            and abs(abs(f.geometry.normal.z) - math.cos(a)) < 1e-6 and f.centroid.z > 0
-            and f.pointOnFace.z - (p.val("h_front") + (f.pointOnFace.y + y) * math.tan(a)) > -1e-4]
-    p.fillet(edges_of(tops), "edge_r", "Kante oben")
+    top_edge(p, body)
 
     # trough for the knobs: a tub below the top, then the pocket
     sk = p.sketch(p.panel(), "Mulde aussen")
@@ -416,7 +414,7 @@ def case(design):
     sk.rect("0 mm", "knob_s", "trough_w", "trough_l")
     p.pocket(sk.all, None, "trough_t", "trough_r", "Mulde", body)
     floor = [x for x in body.faces if x.geometry.surfaceType == ac.SurfaceTypes.PlaneSurfaceType and near_level(p, x, "trough_t")]
-    p.fillet(edges_of(floor), "2.5 mm", "Mulde Boden")
+    p.fillet(edges_of(floor), "trough_t / 2", "Mulde Boden")
     sk = p.sketch(p.panel(), "Potiloecher")
     for x in KNOBS:
         sk.circle(x, "knob_s", "pot_hole")
@@ -492,16 +490,44 @@ def case(design):
     p.fillet(ed, "2.5 mm", "USB Ecken")
 
     # lettering
-    sk = p.sketch(p.panel(), "Beschriftung")
-    texts = [sk.text(x, "knob_s + trough_l / 2 + 4 mm", "44 mm", "4 mm", t) for x, t in zip(KNOBS, ("HELLIGKEIT", "FARBE", "FADE"))]
-    texts += [sk.text(x, "btn_s + cap_w / 2 + 4 mm", "28 mm", "3.5 mm", t) for x, t in zip(CAPS, ("EIN/AUS", "SPEICHER"))]
-    engrave(p, sk, texts, body)
+    lettering(p, body)
     case_details(p, body)
     return p
 
 
+def lettering(p, body=None):
+    """The words on the top: a pocket in body, or without body the letters that fill it flush."""
+    sk = p.sketch(p.panel(), "Beschriftung")
+    texts = [sk.text(x, "knob_s + trough_l / 2 + 4 mm", "44 mm", "4 mm", t) for x, t in zip(KNOBS, ("HELLIGKEIT", "FARBE", "FADE"))]
+    texts += [sk.text(x, "btn_s + cap_w / 2 + 4 mm", "28 mm", "3.5 mm", t) for x, t in zip(CAPS, ("EIN/AUS", "SPEICHER"))]
+    p.extrude(texts, None, "label_t", CUT if body else NEW, "Beschriftung", False, body)
+
+
+def letters(design):
+    """Second colour: one body per letter, exactly in the pockets of the case."""
+    p = Part(design, "Beschriftung")
+    lettering(p)
+    for b in p.c.bRepBodies:
+        b.name = "Schrift"
+    return p
+
+
+def top_edge(p, body):
+    """Chamfer around the top. A rounding would need support when the case is printed on its top face.
+
+    The walls stand up to 2.9 degrees off square to the top, so the chamfer is 25 % longer on the wall:
+    seen from the print bed it is then 49 to 53 degrees, safe for slicers set to a threshold of 45.
+    """
+    a = p.val("slope / 1 rad * 1 mm") * 10
+    tops = [f for f in body.faces if f.geometry.surfaceType == ac.SurfaceTypes.PlaneSurfaceType
+            and abs(abs(f.geometry.normal.z) - math.cos(a)) < 1e-6 and abs(depth_of(p, f.pointOnFace)[0]) < 1e-4]
+    i = p.c.features.chamferFeatures.createInput2()
+    i.chamferEdgeSets.addTwoDistancesChamferEdgeSet(edges_of(tops), real("edge_c"), real("1.25 * edge_c"), True, True)
+    p.c.features.chamferFeatures.add(i).name = "Kante oben"
+
+
 def case_details(p, body):
-    # the pin that stops the pot from turning; four slots, so the lugs can point any way. The knob hides them.
+    # the pin that stops the pot from turning; four slots; the lugs must point to the back, see pot_pockets. The knob hides them.
     sk = p.sketch(p.below("trough_t"), "Schlitze Haltestift")
     for x in KNOBS:
         for s in ("-", "+"):
@@ -513,19 +539,6 @@ def case_details(p, body):
     p.extrude(sk.all, None, "solder_t", CUT, "Freiraum Loetstellen", True, body)
 
 
-def engrave(p, sk, texts, body):
-    col = ac.ObjectCollection.create()
-    for t in texts:
-        col.add(t)
-    f = p.c.features.extrudeFeatures
-    i = f.createInput(col, CUT)
-    n = sk.s.xDirection.crossProduct(sk.s.yDirection)
-    d = af.ExtentDirections.NegativeExtentDirection if n.z > 0 else af.ExtentDirections.PositiveExtentDirection
-    i.setOneSideExtent(af.DistanceExtentDefinition.create(real("0.5 mm")), d)
-    i.participantBodies = [body]
-    f.add(i).name = "Beschriftung"
-
-
 def depth_of(p, q):
     """Distance of a point below the sloped top, and its S coordinate (cm)."""
     a = p.val("slope / 1 rad * 1 mm") * 10
@@ -534,6 +547,10 @@ def depth_of(p, q):
 
 
 def near_level(p, face, expr):
+    """Faces that look up at a depth below the top (the underside of the top can have the same depth)."""
+    ok, out = face.evaluator.getNormalAtPoint(face.pointOnFace)
+    if not ok or out.z < 0:
+        return False
     a = p.val("slope / 1 rad * 1 mm") * 10
     q = face.pointOnFace
     n = face.geometry.normal
@@ -568,7 +585,7 @@ def plate(design):
     sk = p.sketch(p.level("plate_t + so_h"), "Kernloecher Platine")
     for x, y in STANDOFFS:
         sk.circle(x, y, "scr_core")
-    p.extrude(sk.all, None, "so_h + 0.5 mm", CUT, "Kernloecher Platine", False, body)
+    p.extrude(sk.all, None, "scr_l - pcb_t + 0.4 mm", CUT, "Kernloecher Platine", False, body)
     for name, dia, start, depth, pts in (
             ("Durchgang Schrauben", "scr_free", None, "plate_t", BOSSES),
             ("Senkung Schrauben", "scr_head_d + 0.6 mm", None, "plate_t - scr_seat", BOSSES),
@@ -577,7 +594,15 @@ def plate(design):
         for x, y in pts:
             sk.circle(x, y, dia)
         p.extrude(sk.all, start, depth, CUT, name, True, body)
+    pot_pockets(p, body)
     return p
+
+
+def pot_pockets(p, body):
+    sk = p.sketch(p.level("plate_t"), "Taschen Potis")
+    for x in KNOBS:
+        sk.rect(x, "knob_s - base_d / 2 + 3 mm", "pot_d + 5 mm", "pot_d + 11 mm")
+    p.pocket(sk.all, None, "pot_pocket", "4 mm", "Taschen Potis", body)
 
 
 def caps(design):
@@ -595,13 +620,30 @@ def caps(design):
         p.round_sides(f, "cap_r", name + " Ecken")
         top = [q for q in body.faces if q.geometry.surfaceType == ac.SurfaceTypes.PlaneSurfaceType and near_level(p, q, "-cap_proud")]
         p.fillet(edges_of(top), "0.8 mm", name + " Kante")
-        sk = p.sketch(p.below("-cap_proud"), name + " Symbol")
-        if k == 0:
-            power_icon(sk, x)
-        else:
-            u = [("-2.8", "-4.2"), ("0", "-1.8"), ("2.8", "-4.2"), ("2.8", "4.2"), ("-2.8", "4.2")]
-            sk.poly([("%s + (%s mm)" % (x, a), "btn_s + (%s mm)" % b) for a, b in u])
-        p.extrude(sk.all, None, "0.5 mm", CUT, name + " Symbol", False, body)
+        symbol(p, k, body)
+    return p
+
+
+def symbol(p, k, body=None):
+    """The symbol of cap k: a pocket in body, or without body the inlay that fills it flush."""
+    x, name = CAPS[k], ("Taste Ein-Aus", "Taste Speicher")[k] + " Symbol"
+    sk = p.sketch(p.below("-cap_proud"), name)
+    if k == 0:
+        power_icon(sk, x)
+    else:
+        u = [("-2.8", "-4.2"), ("0", "-1.8"), ("2.8", "-4.2"), ("2.8", "4.2"), ("-2.8", "4.2")]
+        sk.poly([("%s + (%s mm)" % (x, a), "btn_s + (%s mm)" % b) for a, b in u])
+    f = p.extrude(sk.all, None, "label_t", CUT if body else NEW, name, False, body)
+    if not body:
+        for b in f.bodies:
+            b.name = name
+
+
+def symbols(design):
+    """Second colour of the caps, exactly in their pockets."""
+    p = Part(design, "Symbole")
+    for k in range(len(CAPS)):
+        symbol(p, k)
     return p
 
 
@@ -656,10 +698,7 @@ def main_board(design):
     p.extrude(sk.all, None, "pcb_t", CUT, "Loecher", True, b)
     top = "plate_t + so_h + pcb_t"
     for k, s in enumerate(("- 3.5 * grid", "+ 3.5 * grid")):
-        sk = p.sketch(p.level(top), "Buchsenleiste %d" % (k + 1))
-        sk.rect(px, "-pico_y " + s, "20 * grid", "2.5 mm")
-        p.extrude(sk.all, None, "sock_h", NEW, "Buchsenleiste %d" % (k + 1))
-        sk = p.sketch(p.level(top + " + sock_h"), "Stiftleiste %d" % (k + 1))
+        sk = p.sketch(p.level(top), "Stiftleiste %d" % (k + 1))
         sk.rect(px, "-pico_y " + s, "20 * grid", "2.5 mm")
         p.extrude(sk.all, None, "pin_h", NEW, "Stiftleiste %d" % (k + 1))
     sk = p.sketch(p.level("pico_z"), "Pico")
@@ -814,7 +853,8 @@ LOOKS = {  # component, or body name where parts differ
     "Modulplatine": "Kunststoff - matt (Blau)", "Tasterplatine": "Kunststoff - matt (Gelb)",
     "Taster T1": "Kunststoff - gl\u00e4nzend (Schwarz)", "Taster T2": "Kunststoff - gl\u00e4nzend (Schwarz)",
     "Bauteile hinten": "Kunststoff - gl\u00e4nzend (Schwarz)", "Potis": "Edelstahl - satiniert", "Schrauben M2.5x6": "Edelstahl - satiniert",
-    "Lampe (Referenz)": "Kunststoff - matt (Grau)",
+    "Lampe (Referenz)": "Kunststoff - matt (Grau)", "Beschriftung": "Kunststoff - matt (Wei\u00df)",
+    "Symbole": "Kunststoff - matt (Schwarz)",
 }
 
 
@@ -830,7 +870,7 @@ def looks(design, app):
                 print("no appearance", name)
 
 
-PARTS = [case, plate, caps, clamp, main_board, display, button_board, pots, knobs, screws, lamp]
+PARTS = [case, letters, plate, caps, symbols, clamp, main_board, display, button_board, pots, knobs, screws, lamp]
 
 
 def start(app):

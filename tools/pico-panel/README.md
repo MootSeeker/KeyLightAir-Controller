@@ -47,7 +47,7 @@ Pin 33 between the wipers is AGND: a wiper there can short the supply. Never use
 - For the housing: saw off strips 3–7 and everything left of column 11, drill four 2.9 mm holes at (33,12), (33,41), (9,12), (9,41)
 - Display, buttons and pots sit in the lid and are connected with wires. The wire points of T1, T2, R2 and P1 moved for this, the cuts did not.
 - Button board: 7 strips × 27 holes from the 19-strip board, 8 cuts, three 2.9 mm holes
-- Put the Pico on two 20-pin female headers: it stays removable and the USB plug clears the board edge.
+- Solder the Pico directly to the board with its pin headers, no sockets (the housing is too low for them). Test it before, it is hard to remove. Trim the solder side to 2.5 mm.
 
 ## Limits
 

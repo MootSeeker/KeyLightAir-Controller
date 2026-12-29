@@ -4,12 +4,12 @@ import adsk.fusion as af
 
 # pairs that overlap on purpose: screw threads cut into their 2.25 mm core holes (drawn flush, no overlap)
 TESTS = [
-    {"h_front": "34 mm", "h_rear": "60 mm"},
+    {"h_front": "20 mm", "h_rear": "38 mm"},
     {"pole_y": "45 mm", "pole_d": "30 mm"},
     {"corner_r": "60 mm"},
     {"corner_r": "70 mm"},
     {"knob_s": "42 mm", "disp_s": "89 mm", "btn_s": "123 mm"},
-    {"sw_h": "7 mm", "disp_w": "28 mm", "pot_d": "20 mm", "knob_d": "30 mm", "knob_h": "16 mm"},
+    {"sw_h": "6 mm", "disp_w": "28 mm", "pot_d": "20 mm", "knob_d": "30 mm", "knob_h": "16 mm"},
 ]
 
 

@@ -193,11 +193,18 @@ def base(ax, copper):
     ax.axis("off")
 
 
-def draw_copper(path):
+def save(paint, path, rows=1, size=(15, 12.2), dpi=130):
     import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots(rows, 1, figsize=size)
+    paint(ax)
+    fig.savefig(path, dpi=dpi, bbox_inches="tight")
+    plt.close(fig)
+
+
+def paint_copper(ax):
     from matplotlib.patches import Circle, Rectangle
 
-    fig, ax = plt.subplots(figsize=(15, 12.2))
     base(ax, True)
     for group, color in ((CUTS_PICO, "#d0202c"), (CUTS_LEFT, "#1f4fbf"), (CUTS_5V, "#7a1fa0")):
         for s, c in group:
@@ -214,18 +221,14 @@ def draw_copper(path):
     box = dict(fc="white", ec="none", alpha=.9, pad=1.5)
     ax.text(22, 13.2, "ROT: 20 Trennungen\nSpalte 22, Bahnen 15–34", color="#d0202c", ha="center", va="center", fontsize=11, weight="bold", bbox=box, zorder=6)
     ax.text(14.8, 24.3, "BLAU: Spalte 17\n20, 27, 29, 30", color="#1f4fbf", ha="center", va="center", fontsize=11, weight="bold", bbox=box, zorder=6)
-    ax.text(35.2, 34, "VIOLETT: 2 Trennungen, Spalte 27\nBahnen 33, 34", color="#7a1fa0", ha="center", va="center", fontsize=11, weight="bold", bbox=box, zorder=6)
+    ax.text(33, 34, "VIOLETT: Spalte 27\nBahnen 33, 34", color="#7a1fa0", ha="center", va="center", fontsize=11, weight="bold", bbox=box, zorder=6)
     ax.set_title("KUPFERSEITE – hier trennen (26 Stellen), 4 Löcher 2,9 mm bohren\nBahn 3 oben, aufgedruckte Nummern links. Schwarze Kreise: Pico-Pins, grüne: übrige Lötstellen",
                  fontsize=13, weight="bold")
-    fig.savefig(path, dpi=130, bbox_inches="tight")
-    plt.close(fig)
 
 
-def draw_parts(path):
-    import matplotlib.pyplot as plt
+def paint_parts(ax):
     from matplotlib.patches import Circle, FancyBboxPatch, Rectangle
 
-    fig, ax = plt.subplots(figsize=(15, 12.2))
     base(ax, False)
 
     def dot(h, color):
@@ -285,15 +288,11 @@ def draw_parts(path):
     ax.text(38, 23, "Potis: Drähte anlöten", ha="center", va="center", fontsize=9)
     ax.set_title("BESTÜCKUNGSSEITE – Hauptplatine gekürzt für das Gehäuse (Bahn 34 oben)\n"
                  "Blau GND · Rot 3,3 V · Grün SDA · Gelb SCL · Orange Taster und Schleifer", fontsize=13, weight="bold")
-    fig.savefig(path, dpi=130, bbox_inches="tight")
-    plt.close(fig)
 
 
-def draw_buttons(path):
-    import matplotlib.pyplot as plt
+def paint_buttons(axes):
     from matplotlib.patches import Circle, Rectangle
 
-    fig, axes = plt.subplots(2, 1, figsize=(13, 8.6))
     for ax, copper in zip(axes, (True, False)):
         ax.add_patch(Rectangle((.5, .5), 27, 7, fc="#f3e9b8", ec="#8a7a40", lw=1.5))
         for s in B_STRIPS:
@@ -326,8 +325,6 @@ def draw_buttons(path):
         ax.axis("off")
         ax.set_title("KUPFERSEITE: 8 Trennungen, Bahnen 3 und 5, Spalten 4, 12, 16, 24 · Schraubenlöcher 2,9 mm: Bahn 4, Spalten 2, 14, 26" if copper
                      else "BESTÜCKUNGSSEITE: graue Beine = Taster, blau = GND-Draht, orange = Signal-Draht (Bahn 7 oben)", fontsize=11, weight="bold")
-    fig.savefig(path, dpi=120, bbox_inches="tight")
-    plt.close(fig)
 
 
 if __name__ == "__main__":
@@ -337,6 +334,6 @@ if __name__ == "__main__":
     self_test()
     print("net check ok: %d cuts, %d links" % (len(CUTS), len(LINKS)))
     here = pathlib.Path(__file__).parent
-    draw_copper(here / "copper-cuts.png")
-    draw_parts(here / "parts.png")
-    draw_buttons(here / "button-board.png")
+    save(paint_copper, here / "copper-cuts.png")
+    save(paint_parts, here / "parts.png")
+    save(paint_buttons, here / "button-board.png", 2, (13, 8.6), 120)
