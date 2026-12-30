@@ -85,6 +85,21 @@ class PotTest(unittest.TestCase):
             p.update(raw, 0)
             self.assertEqual(p.position, want)
 
+    def test_beyond_the_range_is_no_movement(self):
+        p = c.Pot(0, 40000)
+        for now in range(0, 1000, 20):
+            p.update(45000, now)
+        self.assertFalse(any(p.update(raw, 1000 + i * 20) for i, raw in enumerate((65535, 41000) * 100)))
+        self.assertEqual(p.position, 1.0)
+
+    def test_movement_ends_when_the_stop_is_reached(self):
+        p = self.settled(30000)
+        for now in range(1000, 3000, 20):
+            at_stop = p.position == 1.0
+            moved = p.update(c.RAW_MAX, now)
+            self.assertFalse(at_stop and moved)
+        self.assertEqual(p.position, 1.0)
+
     def test_fine_while_turning_coarse_after_rest(self):
         p = self.settled(30000)
         self.assertFalse(any(self.hold(p, 30700, 1000, 1000)))

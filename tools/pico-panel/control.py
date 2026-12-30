@@ -66,6 +66,7 @@ class Pot:
 
     def update(self, raw, now):
         """Return True if the knob was turned. The first readings are never a movement."""
+        raw = clamp(raw, self.low, self.high)
         if self.smooth is None:
             self.smooth = self.ref = raw
             self.started = now
@@ -83,9 +84,10 @@ class Pot:
         # + 1: ref is set exactly POT_FOLLOW away, rounding alone must not count as movement
         if abs(delta) <= (POT_MOVE if self.moved_at is None else POT_FOLLOW + 1):
             return False
+        before = self.position
         self.ref = self.smooth - POT_FOLLOW if delta > 0 else self.smooth + POT_FOLLOW
         self.moved_at = now
-        return True
+        return self.position != before  # at a stop nothing changes any more
 
 
 class Button:
