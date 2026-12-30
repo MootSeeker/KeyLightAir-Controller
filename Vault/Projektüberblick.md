@@ -2,7 +2,7 @@
 
 **Ziel:** Herausfinden, wie das Elgato Key Light Air funktioniert, und danach eine eigene Elektronik entwickeln, mit der die Lampe lokal am Tisch läuft.
 
-**Aktuelle Phase: 0**
+**Status: abgeschlossen am 2026-12-30.** Das Bedienpult mit Pico W ist gebaut und funktioniert (Angabe des Nutzers). Die eigene Elektronik wird nicht weiterverfolgt; die Lampe wurde nie geöffnet, die Phasen 1 bis 6 wurden nicht begonnen. Bei einer Wiederaufnahme geht es bei Phase 0 weiter.
 
 | Phase | Inhalt | Fertig, wenn |
 | --- | --- | --- |

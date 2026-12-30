@@ -22,7 +22,7 @@ class Hardware:
 
     def __init__(self):
         self.pins = {14: 1, 15: 1}
-        self.adc = {26: 30000, 27: 30000, 28: 300}
+        self.adc = {28: 35535, 27: 35535, 26: 65235}  # left, middle, right knob; falls when turned right
         self.i2c = []
         self.i2c_ok = True
         self.networks = [(SSID, b"\x01")]
@@ -50,6 +50,7 @@ class Pin:
 class ADC:
     def __init__(self, n):
         self.n = n
+        fakes["machine"].mem32.pop(0x4001E000 + 4 + 4 * n, None)  # the real one clears the pull-down
 
     def read_u16(self):
         return hw.adc[self.n]
@@ -124,7 +125,7 @@ def module(name, **k):
 
 
 fakes = {
-    "machine": module("machine", Pin=Pin, ADC=ADC, I2C=I2C, WDT=WDT, mem32=None, reset=None),
+    "machine": module("machine", Pin=Pin, ADC=ADC, I2C=I2C, WDT=WDT, mem32={}, reset=None),
     "network": module("network", WLAN=WLAN),
     "framebuf": module("framebuf", FrameBuffer=FrameBuffer, MONO_VLSB=0),
 }
@@ -292,6 +293,24 @@ class Display(Base):
         self.assertEqual(hw.texts, ["Licht ein", "Hell    100 %", "Farbe  2910 K", "Fade    5.0 s"])
 
 
+class Knobs(Base):
+    def positions(self, left, middle, right):
+        hw.adc = {28: left, 27: middle, 26: right}
+        panel = m.Panel()
+        for now in range(0, 1000, 10):
+            panel.read_inputs(now)
+        return [p.position for p in panel.pots]
+
+    def test_measured_stops_give_the_full_range(self):
+        self.assertEqual(self.positions(65534, 65533, 65532), [0, 0, 0])
+        self.assertEqual(self.positions(65534, 63400, 65532)[1], 0)
+        self.assertEqual(self.positions(19000, 6374, 229), [1, 1, 1])
+
+    def test_open_left_wiper_stays_at_the_right_stop(self):
+        self.assertEqual(self.positions(0, 30000, 30000)[0], 1)
+        self.assertEqual(m.machine.mem32[0x4001E074], 4)  # pull-down of GP28
+
+
 class PresetFile(Base):
     def test_survives_restart(self):
         panel = m.Panel()
@@ -390,13 +409,13 @@ class WholePanel(Base):
         await self.until(lambda: self.lamp.state["on"] == 0)
         await self.press(14)
         await self.until(lambda: self.lamp.state["on"] == 1)
-        hw.adc[26] = 65300
+        hw.adc[28] = 235
         await self.until(lambda: self.lamp.state["brightness"] == 100)
-        hw.adc[26] = 300
+        hw.adc[28] = 65235
         await self.until(lambda: self.lamp.state["brightness"] == 3)
-        hw.adc[27] = 65300
+        hw.adc[27] = 235
         await self.until(lambda: self.lamp.state["temperature"] == 143)
-        hw.adc[27] = 300
+        hw.adc[27] = 65235
         await self.until(lambda: self.lamp.state["temperature"] == 344)
 
     async def test_store_and_recall(self):
@@ -404,7 +423,7 @@ class WholePanel(Base):
         self.assertEqual(self.panel.note, "Kein Speicher")
         await self.press(15, 1500)
         self.assertEqual(self.panel.note, "Gespeichert")
-        hw.adc[26] = 65300
+        hw.adc[28] = 235
         await self.until(lambda: self.lamp.state["brightness"] == 100)
         await self.press(14)
         await self.until(lambda: self.lamp.state["on"] == 0)
@@ -412,7 +431,7 @@ class WholePanel(Base):
         await self.until(lambda: self.lamp.state == {"on": 1, "brightness": 20, "temperature": 213})
 
     async def test_fade_uses_steps_and_ends_exactly(self):
-        hw.adc[28] = 26500  # about 2 s
+        hw.adc[26] = 39035  # about 2 s
         await self.until(lambda: 1500 <= self.panel.ctl.fade_ms <= 2500)
         await self.press(14)
         await self.until(lambda: self.lamp.state["on"] == 0)
@@ -431,7 +450,7 @@ class WholePanel(Base):
         await self.until(lambda: not self.panel.ctl.online, 30000)
         hw.networks = []
         await self.until(lambda: self.panel.status == "Keine Lampe")
-        hw.adc[26] = 65300
+        hw.adc[28] = 235
         await self.press(14)
         await self.press(15)
         self.assertEqual(self.panel.note, "Keine Lampe")

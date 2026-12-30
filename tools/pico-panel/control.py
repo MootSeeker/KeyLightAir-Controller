@@ -51,7 +51,8 @@ def kelvin(mired):
 class Pot:
     """Turns noisy readings into a position 0..1 and tells real movement from noise."""
 
-    def __init__(self):
+    def __init__(self, low=0, high=RAW_MAX):
+        self.low, self.high = low, high  # readings at the left and right stop
         self.ref = None
         self.smooth = None
         self.started = 0
@@ -59,8 +60,9 @@ class Pot:
 
     @property
     def position(self):
-        low = POT_FOLLOW + POT_END
-        return clamp(((self.ref or 0) - low) / (RAW_MAX - 2 * low), 0.0, 1.0)
+        margin = POT_FOLLOW + POT_END
+        low, high = self.low + margin, self.high - margin
+        return clamp(((self.ref or 0) - low) / (high - low), 0.0, 1.0)
 
     def update(self, raw, now):
         """Return True if the knob was turned. The first readings are never a movement."""

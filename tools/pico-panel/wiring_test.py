@@ -12,7 +12,7 @@ from machine import ADC, I2C, Pin
 # Pin assignment, see README.md
 PIN_SDA, PIN_SCL = 4, 5
 PIN_BUTTONS = (14, 15)  # external pull-ups, pressed = 0
-PIN_POTS = (26, 27, 28)
+PIN_POTS = (28, 27, 26)  # left, middle, right knob
 
 OLED_ADDR = 0x3C
 WIDTH, HEIGHT = 128, 64

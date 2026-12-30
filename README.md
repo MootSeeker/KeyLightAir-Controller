@@ -8,7 +8,7 @@
 [![Software: GPL-3.0](https://img.shields.io/badge/software-GPL--3.0-blue)](LICENSES/GPL-3.0-or-later.txt)
 [![Docs: CC BY-SA 4.0](https://img.shields.io/badge/docs-CC%20BY--SA%204.0-blue)](LICENSES/CC-BY-SA-4.0.txt)
 [![MicroPython 1.29](https://img.shields.io/badge/MicroPython-1.29-2b2728)](https://micropython.org/)
-[![Status: prototype](https://img.shields.io/badge/status-prototype-orange)](#status)
+[![Status: working prototype](https://img.shields.io/badge/status-working%20prototype-brightgreen)](#status)
 
 <img src="Docs/images/console.jpg" alt="Console with three knobs, two buttons and a display on the foot of the lamp (render of the CAD model)" width="860">
 
@@ -79,17 +79,20 @@ The [building guide](CAD/Bauanleitung.pdf) (PDF, German, 15 sheets) covers every
 python -m unittest discover -s tools/pico-panel
 ```
 
-57 tests run on the PC against a simulated lamp. A [self-test](tools/pico-panel/README.md#tests) runs on the Pico and with the real lamp.
+60 tests run on the PC against a simulated lamp. A [self-test](tools/pico-panel/README.md#tests) runs on the Pico and with the real lamp.
 
 ## Status
 
+**The prototype is built and works.** The project is finished; no further development is planned (2026-12-30).
+
 | Part | State |
 | --- | --- |
-| Firmware | works on a breadboard with the real lamp; the latest version is tested automatically, not yet by hand |
-| Case and bottom plate | printed, fit not confirmed yet |
-| Button caps, display retainer | ready to print |
-| Stripboard | planned and checked by script, not soldered yet |
-| Own electronics inside the lamp | research, nothing designed yet |
+| Console | printed, soldered and assembled |
+| Firmware | runs on the console, calibrated to its knobs |
+| Own electronics inside the lamp | not pursued: the lamp was never opened, the research stops there |
+
+> [!NOTE]
+> Two knobs of our prototype give a faulty signal. The firmware works around the left one; the middle one (colour) adjusts mostly in the last quarter of its travel. The firmware is set to the wiring of this prototype, which differs from the building guide. If you build your own, read [Wiring](tools/pico-panel/README.md#wiring) first.
 
 ## The research behind it
 

@@ -22,5 +22,7 @@
 - 2026-12-29 – Firmware des Bedienpults fertiggestellt: Watchdog, Tests am PC mit simulierter Lampe (`test_main.py`), Selbsttest am Gerät (`selftest.py`). Fehler behoben: Ein Regler konnte nach dem Drehen dauerhaft als bewegt gelten. Nach fünf Verbindungsversuchen ohne Antwort war keine neue Verbindung mehr möglich (`ENOMEM`, am Pico gemessen). Am Pico und mit der echten Lampe geprüft; Tasten und Regler mit der neuen Fassung noch nicht von Hand.
 - 2026-12-29 – Gehäuse und Bodenplatte gedruckt (Angabe des Benutzers, Passung noch nicht gemeldet). Restliche Druckteile (zwei Tastenkappen, Displayhalter) auf einer Platte: `CAD/export/kleinteile.3mf`, in Bambu Studio probeweise ohne Stützen gesliced.
 - 2026-12-29 – Für die Veröffentlichung auf GitHub vorbereitet (`MootSeeker/KeyLightAir-Controller`): README mit gerenderten Bildern (`CAD/src/render.py`), Lizenzen, `.gitignore`.
+- 2026-12-30 – Bedienpult zusammengebaut (Angabe des Nutzers). Regler am Gerät ausgemessen: links und rechts waren vertauscht, alle drei liefen verkehrt herum; in `main.py` korrigiert, Tests am PC und Selbsttest am Pico bestanden, aufgespielt. Linkes und mittleres Poti haben einen Fehler, den die Firmware nicht beheben kann (O-21); Endwerte je Regler (`POT_RANGES`) und ein Pull-down links als Behelf. Handtest des linken Reglers vom Nutzer bestätigt; Mitte und rechts mit dieser Fassung nicht gemeldet.
+- 2026-12-30 – Projekt abgeschlossen: README, `CLAUDE.md` und Vault nachgeführt, offene Punkte als nicht weiterverfolgt markiert.
 
 Zurück: [[00 Index]]

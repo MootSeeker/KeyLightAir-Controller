@@ -1,5 +1,7 @@
 # Offene Punkte
 
+> Projekt am 2026-12-30 abgeschlossen. Punkte ohne Haken wurden **nicht erledigt**, sondern werden nicht weiterverfolgt. O-21 ist ein bekannter Mangel am Prototyp.
+
 ## Vom Nutzer
 - [x] **O-01 Modell** (2026-12-23): eigenes Netzteil, also das ursprüngliche Key Light Air (F-008). Modellnummer am Typenschild: siehe O-11.
 - [ ] **O-02 Was heisst «lokal»?** Bedienelemente an Lampe oder Tisch ohne Netzwerk, Steuerung im eigenen Netz ohne Cloud, oder beides? Entscheidet über Controller und Funk.
@@ -17,6 +19,14 @@
 - [x] O-18 Helligkeit über die Schnittstelle setzen (2026-12-29): 10 bis 100 % funktioniert (F-045); damit lassen sich beim Messen feste Werte einstellen
 - [x] O-19 Farbtemperatur sowie Ein/Aus über die Schnittstelle setzen (2026-12-29): funktioniert (F-046 bis F-048)
 - [ ] **O-20 Masse für das Gehäuse:** Stange, Potis, Drehknöpfe, Taster und Display vom Nutzer gemessen und übernommen (2026-12-29). Höhe des Potikörpers mit Lötfahnen höchstens 11 mm, Gehäuse passt. Offen: Durchmesser des Potikörpers, genauer Eckradius; Liste in `CAD/README.md`
+- [ ] **O-21 Zwei Potis des Bedienpults liefern kein brauchbares Signal** (gemessen am 2026-12-30 mit dem ADC des Pico, 100 % = 3,3 V):
+  - Links (GP28): sauber von 100 % bis etwa 27 %, danach springt der Wert zwischen 10 und 54 %. Das sieht nach einem offenen Schleifer aus, der Brummen aufnimmt; beim Zurückdrehen ist der Kontakt wieder da.
+  - Mitte (GP27): ganz links 97 bis 100 %, ¼ 97 %, halb 96 %, ¾ 86 %, ganz rechts 9,5 %, dazwischen Sprünge.
+  - Rechts (GP26): in Ordnung (100 / 53 / 0 %).
+  - Zweite Messung am selben Tag: gleiches Bild (Mitte halb 96 %, ganz rechts 9 %; links wieder offen nach etwa 70 % des Wegs).
+  - Behelf in der Firmware: Der linke Regler erreicht 100 % schon vor der offenen Stelle, ein Pull-down hält ihn danach dort (Handtest am 2026-12-30, Nutzer: «bleibt ruhig» bis zum rechten Anschlag). Nebenwirkung: Verliert der linke Schleifer anderswo den Kontakt, geht die Lampe auf 100 %. Der mittlere erreicht beide Enden, regelt aber fast nur im letzten Viertel.
+  - Auf dem Pad noch nicht aufgespielt: letzte Korrektur aus der Firmware-Prüfung (`POT_RANGES` Mitte ab 2500 statt 0, damit links immer 2900 K erreicht werden). Pad war nicht angeschlossen; Befehl in `tools/pico-panel/README.md`, Setup Punkt 3.
+  - Ursache offen (Poti, Lötstelle oder Litze). Nächster Schritt: stromlos mit dem Multimeter messen, dann ersetzen oder nachlöten.
 
 ## Risiken
 - Das WLAN der Lampe ist im jetzigen Zustand offen: Wer in Reichweite ist, kann sie steuern (F-040, F-042).
