@@ -79,6 +79,12 @@ class PotTest(unittest.TestCase):
         for raw, want in ((330, 0.0), (65300, 1.0)):
             self.assertEqual(self.settled(raw).position, want)
 
+    def test_own_range(self):
+        for raw, want in ((10300, 0.0), (49700, 1.0), (60000, 1.0)):
+            p = c.Pot(10000, 50000)
+            p.update(raw, 0)
+            self.assertEqual(p.position, want)
+
     def test_fine_while_turning_coarse_after_rest(self):
         p = self.settled(30000)
         self.assertFalse(any(self.hold(p, 30700, 1000, 1000)))

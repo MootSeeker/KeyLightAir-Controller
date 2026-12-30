@@ -107,12 +107,14 @@ def auto():
     fb.text("Selbsttest", 24, 28)
     start = time.ticks_ms()
     check("display answers", panel.oled.show(), "%d ms per frame, a frame and 'Selbsttest' must be visible" % time.ticks_diff(time.ticks_ms(), start))
+    pad = main.machine.mem32[0x4001C000 + 4 + 4 * main.PIN_POTS[0]]
+    check("pull-down of the left knob", pad & 0x0C == 0x04, hex(pad))
     check("buttons released", all(p.value() for p in panel.levels), [p.value() for p in panel.levels])
 
     raw = [[] for _ in panel.adcs]
     for _ in range(300):
         for a, r in zip(panel.adcs, raw):
-            r.append(sum(a.read_u16() for _ in range(32)) // 32)
+            r.append(main.read_pot(a))
     noise = []
     for r in raw:  # as smoothed by control.Pot
         x, low, high = r[0], None, None
@@ -126,7 +128,7 @@ def auto():
     while time.ticks_diff(time.ticks_ms(), start) < 5000:
         now = time.ticks_ms()
         for a, p in zip(panel.adcs, panel.pots):
-            moved += p.update(sum(a.read_u16() for _ in range(32)) // 32, now)
+            moved += p.update(main.read_pot(a), now)
         time.sleep_ms(10)
     check("no ghost movement in 5 s", not moved, moved)
 
@@ -245,7 +247,7 @@ def hands(seconds=30):
         while time.ticks_diff(time.ticks_ms(), start) < seconds * 1000:
             now = time.ticks_ms()
             for a, p in zip(panel.adcs, panel.pots):
-                p.update(sum(a.read_u16() for _ in range(32)) // 32, now)
+                p.update(main.read_pot(a), now)
             events = [b.update(p.value(), now) for b, p in zip(panel.buttons, panel.levels)]
             fb.fill(0)
             for k, line in enumerate(text.split("\n")):

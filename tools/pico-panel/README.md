@@ -4,9 +4,9 @@ Controls the unmodified lamp over the lamp's own Wi-Fi and its local HTTP API (`
 
 | Control | Function |
 | --- | --- |
-| Potentiometer 1 | brightness, 3–100 % |
-| Potentiometer 2 | colour temperature, left warm (2900 K), right cold (7000 K) |
-| Potentiometer 3 | fade time 0–5 s for on/off and recall |
+| Left knob | brightness, 3–100 % |
+| Middle knob | colour temperature, left warm (2900 K), right cold (7000 K) |
+| Right knob | fade time 0–5 s for on/off and recall |
 | Left button | on/off |
 | Right button, short | recall the stored setting, switches the lamp on |
 | Right button, 1 s | store brightness and colour temperature |
@@ -21,7 +21,9 @@ Connecting never changes the lamp: a knob takes over only when it is turned. Cha
 | Supply − (GND) | 38 | |
 | Display SDA / SCL, address 0x3C | 6 / 7 | GP4 / GP5 |
 | Button left / right, 10 kΩ pull-up, pressed = 0 | 19 / 20 | GP14 / GP15 |
-| Potentiometer 1 / 2 / 3, wiper | 31 / 32 / 34 | GP26 / GP27 / GP28 |
+| Knob left / middle / right, wiper | 34 / 32 / 31 | GP28 / GP27 / GP26 |
+
+The knobs are listed as measured on the built panel (2026-12-30): the voltage falls when a knob is turned right. `main.py` turns the readings around (`PIN_POTS`, `read_pot`) and `POT_RANGES` holds the reading at each stop. Two knobs give a faulty signal, the cause is open (O-21 in the vault): the left one reaches 100 % after about 70 % of its travel, the middle one acts mostly in its last quarter. If the left wiper loses contact anywhere else, the lamp goes to 100 % as well. After a repair set the ranges back to `(0, 65535)`, remove `pull_down` and adapt the `Knobs` tests and the self-test. The building guide in `CAD/` and the stripboard plan show the opposite: left knob on GP26, right knob on GP28, voltage rising to the right. A panel wired exactly like that needs `PIN_POTS = (26, 27, 28)`, full ranges and `read_pot` without the inversion.
 
 Pin 33 between the wipers is AGND: a wiper there can short the supply. Never use VBUS or VSYS for the + rail, both carry about 5 V.
 
@@ -31,7 +33,7 @@ Pin 33 between the wipers is AGND: a wiper there can short the supply. Never use
 - `main.py` display, inputs, Wi-Fi, HTTP, watchdog
 - `test_control.py`, `test_main.py` tests on the PC, the second one with simulated hardware and a simulated lamp
 - `selftest.py` tests on the Pico, see below
-- `wiring_test.py` shows raw knob positions and button counts: `python -m mpremote run tools/pico-panel/wiring_test.py`
+- `wiring_test.py` shows raw knob positions (they fall when turned right) and button counts: `python -m mpremote run tools/pico-panel/wiring_test.py`
 
 ## Setup (Windows)
 
@@ -66,7 +68,7 @@ The watchdog restarts the Pico after 8 s if the program hangs, or if the network
 
 ## Stripboard
 
-`stripboard/stripboard.py` holds the layout for the 32 × 42 hole board (printed strips 3–34, columns 1–42), checks it against the circuit above and draws `copper-cuts.png`, `parts.png` and `button-board.png`. Planned and checked by script, not built yet. The housing is in `CAD/`.
+`stripboard/stripboard.py` holds the layout for the 32 × 42 hole board (printed strips 3–34, columns 1–42), checks it (left and right knob swapped against the table above, see Wiring) and draws `copper-cuts.png`, `parts.png` and `button-board.png`. Planned and checked by script. The housing is in `CAD/`.
 
 - 26 cuts: column 22 on strips 15–34, column 17 on strips 20, 27, 29, 30, column 27 on strips 33, 34
 - 5 links: D1 (30,28)–(11,28), D2 (11,15)–(29,15), D3 (32,16)–(30,16), D4 (29,18)–(27,16), D5 (20,16)–(16,16)

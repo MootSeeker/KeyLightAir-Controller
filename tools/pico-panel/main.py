@@ -18,7 +18,11 @@ import control
 
 PIN_SDA, PIN_SCL = 4, 5
 PIN_BUTTONS = (14, 15)  # external pull-ups, pressed = 0
-PIN_POTS = (26, 27, 28)
+PIN_POTS = (28, 27, 26)  # left, middle, right knob; measured on the built panel
+# read_pot() at the left and right stop, measured 2026-12-30. Two knobs give a faulty signal (O-21 in the vault):
+# the left wiper opens after about 70 % of the travel, so its range ends before that point;
+# the middle one stops short of both ends, on the left not always at the same reading.
+POT_RANGES = ((0, 46900), (2500, 59000), (0, 65535))
 
 SSID_PREFIX = b"Elgato Key Light Air"
 LAMP_HOST, LAMP_PORT = "192.168.62.1", 9123
@@ -91,6 +95,18 @@ class Oled:
         return self.ready
 
 
+def read_pot(adc):
+    """Mean of 32 readings. The outer pins are wired so that the voltage falls when turned right."""
+    return control.RAW_MAX - sum(adc.read_u16() for _ in range(32)) // 32
+
+
+def pull_down(pin):
+    """An open wiper then reads as the right stop instead of picking up mains hum. Call it after ADC()."""
+    # RP2040 datasheet: PADS_BANK0, alias that sets bits; bit 2 is PDE. ADC() clears it.
+    # A wiper that loses contact anywhere else reads as the right stop too.
+    machine.mem32[0x4001C000 + 0x2000 + 4 + 4 * pin] = 1 << 2
+
+
 class Panel:
     def __init__(self):
         self.ctl = control.Controller()
@@ -98,7 +114,8 @@ class Panel:
         self.levels = [Pin(n, Pin.IN) for n in PIN_BUTTONS]
         self.buttons = [control.Button() for _ in PIN_BUTTONS]
         self.adcs = [ADC(n) for n in PIN_POTS]
-        self.pots = [control.Pot() for _ in PIN_POTS]
+        pull_down(PIN_POTS[0])
+        self.pots = [control.Pot(*r) for r in POT_RANGES]
         self.status = "Start"
         self.note = None
         self.note_at = 0
@@ -134,7 +151,7 @@ class Panel:
     def read_inputs(self, now):
         moved = []
         for adc, pot in zip(self.adcs, self.pots):
-            moved.append(pot.update(sum(adc.read_u16() for _ in range(32)) // 32, now))
+            moved.append(pot.update(read_pot(adc), now))
         ctl = self.ctl
         if moved[0]:
             ctl.set_brightness(control.brightness_from(self.pots[0].position))
