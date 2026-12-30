@@ -1,6 +1,6 @@
 # Console for the lamp foot
 
-Housing for the Pico W panel (`tools/pico-panel/`). It stands on the foot of the unmodified lamp; a slot, open to the back, takes the pole, so the finished console slides on from the front. **Case and bottom plate printed, caps and display retainer not yet; the fit is not confirmed.**
+Housing for the Pico W panel (`tools/pico-panel/`). It stands on the foot of the unmodified lamp; a slot, open to the back, takes the pole, so the finished console slides on from the front. **Printed and assembled (2026-12-30, stated by the user).**
 
 The master is the parametric Fusion design "DeskLamp Schaltpult" in the Fusion project "DeskLamp". All sizes are user parameters (Modify > Change Parameters).
 

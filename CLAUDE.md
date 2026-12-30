@@ -3,7 +3,7 @@
 Reverse engineering of an **Elgato Key Light Air**, then own electronics (KiCad) and firmware to use the lamp locally at the desk.
 Hardware project. Order of work: understand the lamp first, design second. Be explicit about what was measured and what was not.
 
-**Current phase: 0 (research).** Phases and exit criteria: `Vault/Projektüberblick.md`. No schematic, PCB or firmware work before the interface to the LED panel is measured (phase 3) and the architecture is decided (phase 4).
+**Status: finished on 2026-12-30.** The Pico W panel (`tools/pico-panel/`) is built and works; own electronics for the lamp are not pursued, the lamp was never opened. Should the work resume, it continues at phase 0 (research). Phases and exit criteria: `Vault/Projektüberblick.md`. No schematic, PCB or firmware work before the interface to the LED panel is measured (phase 3) and the architecture is decided (phase 4).
 
 ## Project memory: `Vault/`
 

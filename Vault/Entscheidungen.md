@@ -14,5 +14,6 @@
 | 2026-12-29 | **Pico W direkt auf die Platine löten, Gehäuse so niedrig wie möglich** (18 auf 28 mm statt 32 auf 55 mm) | Vorgabe des Nutzers: das Gehäuse war zu hoch und zu leer |
 | 2026-12-29 | **Beschriftung und Tastensymbole bündig in zweiter Farbe** (0,6 mm, drei Schichten) statt graviert | Vorgabe des Nutzers: weisse oder schwarze Schrift |
 | 2026-12-29 | **Lizenzen wie bei BekantX:** Hardware CERN-OHL-S-2.0, Software GPL-3.0-or-later, Dokumentation CC BY-SA 4.0 | Der Nutzer überliess die Wahl; gleicher Aufbau wie im Schwesterprojekt, Änderungen bleiben offen |
+| 2026-12-30 | **Projekt abgeschlossen.** Das Bedienpult ist das Ergebnis, eigene Elektronik für die Lampe wird nicht weiterverfolgt | Entscheid des Nutzers: Prototyp gebaut, funktioniert |
 
 Zurück: [[00 Index]]
