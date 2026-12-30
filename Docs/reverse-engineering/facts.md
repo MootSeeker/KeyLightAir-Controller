@@ -1,6 +1,13 @@
 # Fact register: Elgato Key Light Air
 
-Every technical claim about the lamp, with its evidence level (definitions in `CLAUDE.md`). IDs are permanent: a wrong fact is marked `REFUTED` with a reference to the new one, not deleted.
+Every technical claim about the lamp, with its evidence level (see the table). IDs are permanent: a wrong fact is marked `REFUTED` with a reference to the new one, not deleted.
+
+| Level | Meaning |
+| --- | --- |
+| `MEASURED` | measured or read off our lamp; raw evidence is linked |
+| `DOCUMENTED` | stated by a named source about the Key Light Air; not checked on our lamp |
+| `RELATED` | known for a different model; a hypothesis for ours |
+| `ASSUMPTION` | our inference or guess |
 
 **Applies to the original Key Light Air (20LAB9901).** Our lamp is this model (F-009). The MK.2 is powered over USB-C and is a different design.
 

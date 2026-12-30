@@ -79,7 +79,7 @@ The [building guide](CAD/Bauanleitung.pdf) (PDF, German, 15 sheets) covers every
 python -m unittest discover -s tools/pico-panel
 ```
 
-60 tests run on the PC against a simulated lamp. A [self-test](tools/pico-panel/README.md#tests) runs on the Pico and with the real lamp.
+62 tests run on the PC against a simulated lamp. A [self-test](tools/pico-panel/README.md#tests) runs on the Pico and with the real lamp.
 
 ## Status
 
@@ -101,7 +101,6 @@ The project started as **DeskLamp**: understand the lamp, then build own electro
 - [Facts about the lamp](Docs/reverse-engineering/facts.md) and its [main board](Docs/reverse-engineering/board.md)
 - [Local HTTP API](Docs/stock-http-api.md)
 - [Measurement plan](Docs/reverse-engineering/measurement-plan.md)
-- [Project notes](Vault/00%20Index.md) (German)
 
 ## Repository
 
@@ -110,8 +109,6 @@ The project started as **DeskLamp**: understand the lamp, then build own electro
 | [`tools/pico-panel/`](tools/pico-panel) | firmware, tests, stripboard layout |
 | [`CAD/`](CAD) | case, print files, building guide |
 | [`Docs/`](Docs) | what is known about the lamp |
-| [`Vault/`](Vault) | decisions and open items |
-| [`.claude/`](.claude), [`CLAUDE.md`](CLAUDE.md) | rules and skills for [Claude Code](https://claude.com/claude-code), which wrote most of this project under human direction |
 
 ## Licence
 
