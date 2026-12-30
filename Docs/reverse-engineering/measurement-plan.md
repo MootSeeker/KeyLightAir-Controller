@@ -10,7 +10,7 @@ Available instrument: one multimeter; model, ranges and frequency function are s
 | ID | What | How | Expected | Stop if | Decides |
 | --- | --- | --- | --- | --- | --- |
 | M-01 | Adapter label | read output voltage, current, polarity symbol | 13 V DC, 2 A | | F-001 |
-| M-02 | Lamp label | read the model number, not the serial number | 20LAB9901 | | O-11 |
+| M-02 | Lamp label | read the model number, not the serial number | 20LAB9901 | | F-009 |
 | M-03 | Adapter output, no load | adapter in the mains, **not** connected to the lamp. DC volts, range 20 V or auto. Red inside the plug, black on the outer sleeve; do not bridge the two | 12.3–13.7 V (13 V ± 5 %, our assumption). A minus sign means the sleeve is positive | above 15 V | F-001, input polarity |
 | M-04 | Function | lamp on; warm, cold, 3 % and 100 %. Note flicker, noise, faults | works | | condition before opening |
 | M-05 | Stock API | `GET /accessory-info` and `GET /lights` (`Docs/stock-http-api.md`) | product name, firmware version | | API facts; stimulus for block C |

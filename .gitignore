@@ -7,9 +7,6 @@ Docs/reverse-engineering/private/*
 .env.*
 secrets.py
 
-# Claude Code: per-user settings
-.claude/settings.local.json
-
 # Generated output
 build/
 
@@ -45,7 +42,6 @@ fp-info-cache
 # Editor and OS
 .vscode/
 .idea/
-Vault/.obsidian/
 *.swp
 .DS_Store
 Thumbs.db

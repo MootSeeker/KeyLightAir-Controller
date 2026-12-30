@@ -19,7 +19,7 @@ import control
 PIN_SDA, PIN_SCL = 4, 5
 PIN_BUTTONS = (14, 15)  # external pull-ups, pressed = 0
 PIN_POTS = (28, 27, 26)  # left, middle, right knob; measured on the built panel
-# read_pot() at the left and right stop, measured 2026-12-30. Two knobs give a faulty signal (O-21 in the vault):
+# read_pot() at the left and right stop, measured 2026-12-30. Two knobs give a faulty signal (README.md):
 # the left wiper opens after about 70 % of the travel, so its range ends before that point;
 # the middle one stops short of both ends, on the left not always at the same reading.
 POT_RANGES = ((0, 46900), (2500, 59000), (0, 65535))
